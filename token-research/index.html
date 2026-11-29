@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="dark light">
 <meta name="description" content="UniKey 社区链上课件，比较 LGNS、ARK、KEY 的发行、应用、价格与底池全周期。">
 <meta property="og:title" content="LGNS、ARK、KEY｜UniKey 社区链上研究课">
 <meta property="og:description" content="从开池到今天，交互查看三枚代币的价格、总供应量、双边储备与 LP 份额。">
@@ -13,6 +13,172 @@
 :root{--paper:#f6f3eb;--card:#fffcf6;--ink:#142c2a;--muted:#4e6862;--line:#d4dcd0;--dark:#112c29;--mint:#bdeed0;--lgns:#1f7663;--ark:#9f471b;--key:#5651ae;--radius:16px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.67 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2.6rem,7vw,6rem);line-height:1.04;letter-spacing:-.065em;margin:12px 0 18px}h2{font-size:clamp(1.65rem,4vw,2.65rem);line-height:1.2;letter-spacing:-.035em;margin:0 0 10px}h3{font-size:1.2rem;line-height:1.4;margin:0 0 10px}p{margin-bottom:12px}a{color:var(--lgns);text-underline-offset:4px}a:hover{color:var(--ink)}button,select,input{font:inherit}button,select{cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--key);outline-offset:3px}button,select{border:1px solid var(--line);border-radius:9px;padding:7px 12px;background:var(--card);color:var(--ink)}button[aria-pressed=true]{background:var(--dark);color:white;border-color:var(--dark)}code{font-family:ui-monospace,monospace;font-size:.83em;overflow-wrap:anywhere}.wrap{width:min(1120px,calc(100% - 42px));margin:auto}.hero{background:var(--dark);color:#fffdf6;padding:36px 0 44px}.hero a{color:var(--mint)}.hero h1 span{color:var(--mint)}.hero p{max-width:650px;color:#d5e6dc;font-size:clamp(1.04rem,2.5vw,1.26rem)}.eyebrow{font-size:.83rem;letter-spacing:.11em;font-weight:650;color:var(--muted)}.hero .eyebrow{color:var(--mint)}.hero-row,.links,.control,.choice,.chart-bottom{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}.hero-row{justify-content:space-between}.hero nav{margin-top:22px;gap:10px 20px}.hero nav a{text-decoration:none}.hero nav a:hover{text-decoration:underline}.date{font-size:.82rem;color:#d5e6dc}.section{padding:41px 0;border-bottom:1px solid var(--line)}.lede,.note,.source{color:var(--muted)}.lede{max-width:850px}.note,.source{font-size:.88rem}.panel,.case,details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}.panel{margin-top:20px}.control{justify-content:space-between;align-items:flex-end;margin-bottom:13px}.control label{display:grid;gap:3px;color:var(--muted);font-size:.84rem}.control label select{font-size:.94rem}.choice{gap:6px}.choice button{font-size:.9rem}.chart{height:355px;position:relative;margin:12px 0 0}.chart canvas{display:block;width:100%;height:100%;touch-action:pan-y}.chart-status{min-width:0;flex:1}.chart-status p{margin:0}.chart-bottom{border-top:1px solid var(--line);margin-top:10px;padding-top:12px;align-items:center}.chart-bottom label{display:grid;gap:2px;min-width:min(245px,100%);font-size:.88rem;color:var(--muted)}.chart-bottom input{width:100%;accent-color:var(--lgns)}.pool-readout{display:block;margin-top:3px}.plot-jump{align-self:flex-start;margin-top:auto;color:var(--lgns);font-size:.9rem}.pool-value{white-space:nowrap}.toggle-symbol{white-space:nowrap}.toggle-symbol i,.pill i{display:inline-block;width:.7em;height:.7em;border-radius:50%;background:var(--series);margin-right:7px}.lgns{--series:var(--lgns)}.ark{--series:var(--ark)}.key{--series:var(--key)}.snapshot{margin-top:10px}.snapshot b{font-variant-numeric:tabular-nums}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}.case{border-top:4px solid var(--series);display:flex;flex-direction:column;gap:5px}.case .links{margin-top:auto;font-size:.89rem}.case p{margin-bottom:10px}.stat{font-weight:680;font-size:1.5rem;line-height:1.18;letter-spacing:-.03em}.pill{font-size:.86rem;font-weight:650;color:var(--series)}.table-wrap{overflow-x:auto;margin-top:18px}table{width:100%;border-collapse:collapse;font-size:.95rem;text-align:left}th,td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{white-space:nowrap}tbody th{color:var(--ink)}thead th{background:#e9eee4}td strong{font-variant-numeric:tabular-nums}.callout{padding:13px 16px;border-left:3px solid var(--lgns);background:#e9f0e4;margin:18px 0 0}details{padding:11px 16px;margin-top:9px}details p{margin:10px 0 0}summary{cursor:pointer;font-weight:650}.timeline{list-style:none;padding:0;margin:4px 0 10px}.timeline li{margin-bottom:6px}.timeline time{font-variant-numeric:tabular-nums;font-weight:600}.source-list{margin:0;padding-left:1.25em}.source-list li{margin:8px 0}.foot{padding:24px 0 38px;color:var(--muted)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}.print{background:transparent;color:#fff;border-color:#759287}.print:hover{background:#285049}.dim{color:var(--muted)}.nowrap{white-space:nowrap}
 @media(max-width:790px){.grid{grid-template-columns:1fr}.case{gap:0}.chart{height:310px}}@media(max-width:480px){.wrap{width:calc(100% - 28px)}.hero{padding:24px 0 30px}.hero-row{align-items:flex-start}.section{padding:29px 0}.panel,.case{padding:14px}.chart{height:284px}.chart-bottom label,.chart-status{flex-basis:100%;min-width:0}.choice button{padding:6px 7px;font-size:.82rem}th,td{padding:9px 7px}#compare table th:first-child{min-width:78px}#compare table td{min-width:140px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{.hero{background:white;color:var(--ink);padding:0 0 16px}.hero h1{font-size:2.7rem}.hero h1 span,.hero .eyebrow,.hero p,.date{color:var(--ink)}.hero nav,.print,.chart-bottom label,.control{display:none}.section{padding:16px 0}.panel,.case,details{break-inside:avoid}.wrap{width:100%}.chart{height:240px}.grid{grid-template-columns:repeat(3,1fr)}body{background:#fff;font-size:11pt}.table-wrap{overflow:visible}a{color:var(--ink)}}
+:root {
+  color-scheme: dark;
+  --paper:#070d19;
+  --card:#0e182a;
+  --ink:#eef5ff;
+  --muted:#aab9d2;
+  --line:#293a55;
+  --dark:#0a1729;
+  --mint:#70f3dd;
+  --lgns:#57ead4;
+  --ark:#ffc174;
+  --key:#baafff;
+  --chart-cursor:#a5b9e1;
+  --radius:14px;
+}
+body {
+  background: radial-gradient(ellipse at 50% 0%,#0e1a31,transparent 48rem),var(--paper);
+}
+a { color:var(--mint); }
+a:hover { color:var(--ink); }
+button,select { background:#101d32; border-color:#3b5070; }
+button:hover { border-color:var(--mint); }
+button[aria-pressed=true] {
+  color:#c5fff3;
+  background:#123a41;
+  border-color:#449b93;
+}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible {
+  outline-color:var(--mint);
+}
+.hero {
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  color:var(--ink);
+  padding:32px 0 0;
+  background:radial-gradient(ellipse at 78% 38%,#1d3062 0%,transparent 42%),linear-gradient(110deg,#0d1529,#070d1a 68%);
+  border-bottom:1px solid #29415d;
+}
+.hero::before {
+  content:"";
+  z-index:-1;
+  position:absolute;
+  inset:0;
+  background-image:linear-gradient(0deg,transparent 95%,#9ec0ff29 96%),linear-gradient(90deg,transparent 95%,#9ec0ff29 96%);
+  background-size:33px 33px;
+  mask-image:linear-gradient(97deg,transparent 18%,#000 84%);
+}
+.hero h1 {
+  font-size:clamp(2.6rem,7vw,5.7rem);
+  letter-spacing:-.055em;
+}
+.hero h1 span { color:#9ffbe7; }
+.eyebrow {color:var(--muted);letter-spacing:.11em}
+.hero p { color:#bbcae4; max-width:530px; }
+.hero-row { margin-bottom:clamp(22px,4vw,52px); }
+.hero-layout {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:24px;align-items:center}
+.hero-standalone {padding-bottom:32px;}
+.hero nav {
+  padding:14px 0 15px;
+  margin:30px 0 0;
+  border-top:1px solid #364861;
+  gap:10px 20px;
+}
+.hero nav a {color:#cbd8ee}
+.hero nav a:hover {color:var(--mint)}
+.date {color:#aebed9}
+.print {border-color:#476382;background:#13243b;color:#eef5ff}
+.print:hover {background:#1c3c56}
+.hero-graphic {
+  position:relative;
+  min-height:228px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:15px;
+  padding:26px 28px;
+  background:radial-gradient(ellipse,#25526c7a,transparent 70%);
+}
+.hero-graphic::before,.hero-graphic::after {
+  content:"";
+  position:absolute;
+  inset:4% 20%;
+  border:1px dashed #88d4f056;
+  border-radius:50%;
+  transform:rotate(-23deg);
+  pointer-events:none;
+}
+.hero-graphic::after {inset:12% 11%;transform:rotate(25deg);border-color:#b8a8ff44}
+.graphic-core,.graphic-node {
+  display:flex;align-items:center;justify-content:center;
+  position:relative;z-index:1;
+  color:#d9e6ff;background:#0d1b33;
+  font:600 .8rem/1.35 ui-monospace,monospace;
+  text-align:center;min-height:42px;
+}
+.graphic-core {
+  grid-row:span 3;min-height:110px;aspect-ratio:1;margin:auto;width:min(100%,134px);
+  border:1px solid #83f6e988;background:#102e42;
+  border-radius:36% 36% 30% 30%;
+  font-size:clamp(1.5rem,4vw,2.5rem);color:#a6fff0;
+  box-shadow:0 0 32px #4df6df33,inset 0 0 20px #54e8d62b;
+}
+.graphic-node {border:1px solid #5577a1;border-radius:6px}
+.graphic-node::before {content:"";position:absolute;left:-16px;width:15px;height:1px;background:#6ba2bb}
+.panel,.case,details {background:linear-gradient(140deg,#101d33 0%,var(--card) 72%);}
+.case {border-top:1px solid var(--line);border-left:3px solid var(--series);}
+.panel { box-shadow:0 14px 28px #02050d44; }
+.chart { background:linear-gradient(180deg,#0c1526,#0d1829);border-radius:10px; }
+thead th {background:#15233a}
+tbody tr:hover th,tbody tr:hover td {background:#14223a80}
+.callout {background:#112839;border-left-color:var(--mint);}
+.chart-bottom input {accent-color:var(--mint);}
+.plot-jump {color:var(--mint)}
+.control label select:disabled {opacity:.72;}
+.key-network {
+  margin-top:24px;
+  padding:clamp(15px,3vw,28px);
+  border:1px solid #476a8e;
+  border-radius:var(--radius);
+  background:radial-gradient(ellipse at 100% 0%,#272e58 0,transparent 68%),#101c31;
+}
+.key-network h3 {font-size:clamp(1.35rem,3vw,1.9rem)}
+.mechanism-map {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:0;margin:18px 0;list-style:none}
+.mechanism-map li {
+  position:relative;min-width:0;display:grid;place-content:center;min-height:64px;
+  padding:9px 8px;border:1px solid #435a83;border-radius:9px;
+  background:#0c172b;color:#eff7ff;text-align:center;line-height:1.35;font-weight:620;
+}
+.mechanism-map li:last-child {color:#99fae8;border-color:#63b5ae;background:#133540}
+.mechanism-map li:not(:last-child)::after {
+  content:"→";position:absolute;left:100%;width:18px;top:50%;transform:translateY(-50%);color:#9caeda;
+}
+.route-choice {margin-top:14px}
+.route-choice button {font-size:.9rem}
+.key-route {
+  padding:12px 14px; margin:10px 0 14px;
+  background:#0c1627;border:1px solid var(--line);border-radius:9px;
+}
+.key-route strong {color:#99fae8;font-variant-numeric:tabular-nums}
+.key-route p {margin:4px 0 0}
+@media(max-width:760px) {
+  .hero-layout {grid-template-columns:1fr;}
+  .hero-graphic {min-height:150px;max-width:380px;padding:8px 0 8px 15px;}
+  .graphic-core {min-height:92px;max-width:100px;}
+}
+@media(max-width:520px) {
+  .hero {padding-top:24px}
+  .hero-row {margin-bottom:18px}
+  .hero nav {margin-top:18px}
+  .hero nav a {font-size:.9rem}
+  .hero-graphic {display:none}
+  .mechanism-map {grid-template-columns:1fr;gap:12px}
+  .mechanism-map li {min-height:40px;}
+  .mechanism-map li:not(:last-child)::after {content:"↓";top:100%;left:50%;width:auto;transform:translate(-50%,-3px)}
+}
+@media print {
+  body {background:white;}
+  :root {color-scheme:light;--paper:white;--card:white;--ink:#142c2a;--muted:#3d5364;--line:#ccd4df;--mint:#226968;--lgns:#167761;--ark:#964411;--key:#5645a5;--chart-cursor:#526175}
+  .hero,.panel,.case,details,.key-network,.key-route,.chart,.callout,thead th {background:white;box-shadow:none;color:var(--ink)}
+  .hero h1 span,.hero p,.hero a,.date,.hero .eyebrow,.key-route strong {color:var(--ink)}
+  .hero::before,.hero-graphic,.route-choice {display:none}
+  .hero-layout {display:block}
+  .mechanism-map li,.mechanism-map li:last-child {background:white;color:var(--ink);border-color:var(--line)}
+}
+
 .six-panel .chart{height:325px}.six-table td{font-variant-numeric:tabular-nums;white-space:nowrap}@media(max-width:480px){.six-panel .chart{height:263px}}
 </style>
 </head>
@@ -23,10 +189,20 @@
       <div class="eyebrow">UNIKEY 社区 · 链上研究课</div>
       <button class="print" type="button" id="print">打印讲义</button>
     </div>
-    <h1>从开池到今天<br><span>LGNS · ARK · KEY</span></h1>
-    <p>用三条价格和供应曲线，理解协议激励、流动性与 AI 服务消费之间的区别。</p>
-    <div class="date">链上快照 · 2026 年 11 月 29 日 · UTC+4</div>
-    <nav class="links" aria-label="课程导航"><a href="#compare">项目对照</a><a href="#market">互动走势</a><a href="#pools">底池全周期</a><a href="#lgns-six">LGNS 前六个月</a><a href="#applications">应用与发行</a><a href="#class">课堂练习</a><a href="#sources">来源</a></nav>
+    <div class="hero-layout">
+      <div>
+        <h1>从开池到今天<br><span>LGNS · ARK · KEY</span></h1>
+        <p>从链上数据读懂三枚代币，跟踪 KEY 如何连接 AI 服务与短剧 IP 流动性。</p>
+        <div class="date">链上快照 · 2026 年 11 月 29 日 · UTC+4</div>
+      </div>
+      <div class="hero-graphic" aria-hidden="true">
+        <div class="graphic-core">KEY</div>
+        <div class="graphic-node">AI Credits</div>
+        <div class="graphic-node">Agent Skills</div>
+        <div class="graphic-node">IP / KEY LP</div>
+      </div>
+    </div>
+    <nav class="links" aria-label="课程导航"><a href="#compare">项目对照</a><a href="#market">互动走势</a><a href="#pools">底池全周期</a><a href="#lgns-six">LGNS 前六个月</a><a href="#applications">应用与发行</a><a href="#key-ecosystem">KEY 短剧生态</a><a href="#class">课堂练习</a><a href="#sources">来源</a></nav>
   </div>
 </header>
 <main class="wrap">
@@ -170,21 +346,23 @@
     const x=s=>left+(s.ts-first)/span*(right-left);
     const y=n=>bottom-n/limit*(bottom-top);
     geometry={left,right,first,span};
+    const css=getComputedStyle(document.documentElement);
+    const theme=name=>css.getPropertyValue(name).trim();
     c.font='12px system-ui, sans-serif';c.textBaseline='middle';
-    c.fillStyle='#4e6862';c.textAlign='left';c.fillText(unit[metric],left,9);
+    c.fillStyle=theme('--muted');c.textAlign='left';c.fillText(unit[metric],left,9);
     for(let i=0;i<=limit/step+.00001;i++){
       const n=i*step,py=y(n);
-      c.strokeStyle='#d4dcd0';c.lineWidth=1;c.beginPath();c.moveTo(left,py);c.lineTo(right,py);c.stroke();
+      c.strokeStyle=theme('--line');c.lineWidth=1;c.beginPath();c.moveTo(left,py);c.lineTo(right,py);c.stroke();
       c.textAlign='right';c.fillText(compact(n),left-7,py);
     }
     const ticks=w<470?monthly.filter((_,i)=>i%2===0):monthly;
     ticks.forEach((s,i)=>{c.textAlign=i===0?'left':i===ticks.length-1?'right':'center';c.fillText(day(s),x(s),h-10)});
     const picked=samples[Number(select.value)];
-    c.strokeStyle='#83978b';c.setLineDash([3,4]);c.beginPath();c.moveTo(x(picked),top);c.lineTo(x(picked),bottom);c.stroke();c.setLineDash([]);
-    c.beginPath();c.strokeStyle='#1f7663';c.lineWidth=2.4;c.lineJoin='round';
+    c.strokeStyle=theme('--chart-cursor');c.setLineDash([3,4]);c.beginPath();c.moveTo(x(picked),top);c.lineTo(x(picked),bottom);c.stroke();c.setLineDash([]);
+    c.beginPath();c.strokeStyle=theme('--lgns');c.lineWidth=2.4;c.lineJoin='round';
     samples.forEach((s,i)=>{const px=x(s),py=y(value(s,metric));if(i)c.lineTo(px,py);else c.moveTo(px,py)});
     c.stroke();
-    c.fillStyle='#1f7663';c.beginPath();c.arc(x(picked),y(value(picked,metric)),5,0,Math.PI*2);c.fill();
+    c.fillStyle=theme('--lgns');c.beginPath();c.arc(x(picked),y(value(picked,metric)),5,0,Math.PI*2);c.fill();
     canvas.setAttribute('aria-label','LGNS 六个月走势，'+picked.date+'，'+precise(value(picked,metric))+' '+unit[metric]);
     readout.innerHTML='<p><strong>'+precise(value(picked,metric))+' '+unit[metric]+'</strong></p><p class="note">'+picked.date+' · '+blockLink(picked)+'<br>'+f(picked.dai)+' DAI · '+f(picked.lgns)+' LGNS · '+precise(picked.lp)+' LP</p>';
   }
@@ -226,14 +404,35 @@
     </article>
     <article class="case key">
       <div class="pill"><i aria-hidden="true"></i>KEY</div>
-      <h3>AI Credits 与 Agent Skills</h3>
+      <h3>AI 服务与生态流通</h3>
       <p>UniKey 文档列出三项用途：购买 AI Credits、购买或调用 Agent Skills、存入 KEY Credits Vault 获取每日模型额度。AI Credits 是用于模型调用和工作流等功能的平台额度。</p>
       <p>UniKey 官网与产品接入文档可访问，KeyFlow 提供单独的 DApp 入口。要评估实际需求，可核验付费消耗、复购和 Vault 额度使用，课件中的池数据衡量的是链上交易与储备。</p>
+      <p>在社区提供的短剧机制中，每部剧的代币可与 KEY 建立独立交易池，KEY 在不同生态项目间充当共用配对资产。<a href="#key-ecosystem">查看短剧流通示例</a></p>
       <ul class="timeline"><li><time>2026-08-30</time> 部署后首次铸造 10 万 KEY，主池以 100 USDT / 100 KEY 注资。</li><li><time>2026-09-01</time> 可核实早期 Swap；<time>09-23</time> KeyFlow 公告正式上线。</li></ul>
       <div class="links"><a href="https://docs.getunikey.ai/docs/whitepaper/">UniKey 白皮书</a><a href="https://docs.getunikey.ai/docs/quick-start/">产品接入文档</a><a href="https://d46rckpsl2ks7laj5lfg.twstalker.com/KeyFlow_EN">KeyFlow 上线公告</a></div>
     </article>
   </div>
-  <aside class="callout"><strong>同样是「AI 用途」，核验对象不同。</strong> ARK 文档强调模块市场和协议激励；KEY 文档强调模型额度、调用与服务消费。要判断使用情况，可以分别找模块付费记录、额度兑付记录与持续复购数据。</aside>
+<article id="key-ecosystem" class="key-network" aria-labelledby="key-ecosystem-title">
+  <div class="eyebrow">KEY · 生态项目流通</div>
+  <h3 id="key-ecosystem-title">一部短剧，一个 IP，一个代币</h3>
+  <p>按社区提供的机制设计，短剧上线后，以每部剧的独立 IP 为单位发行代币。每部剧的代币与 <strong>KEY</strong> 组成自己的流动性池，KEY 是这些池共用的配对资产。</p>
+  <ol class="mechanism-map" aria-label="短剧代币与 KEY 配对流程">
+    <li>AI 短剧上线</li><li>独立短剧 IP</li><li>发行该剧代币</li><li>短剧代币 / KEY 池</li>
+  </ol>
+  <div class="choice route-choice" role="group" aria-label="选择示例兑换路径">
+    <button type="button" data-key-route="a" aria-pressed="true">KEY 换短剧 A 代币</button>
+    <button type="button" data-key-route="b" aria-pressed="false">KEY 换短剧 B 代币</button>
+    <button type="button" data-key-route="cross" aria-pressed="false">短剧 A 换短剧 B</button>
+  </div>
+  <div class="key-route" aria-live="polite">
+    <strong id="key-route-path">KEY → A / KEY 池 → 短剧 A 代币</strong>
+    <p id="key-route-detail">用户可用 KEY 在短剧 A 的独立池兑换 A 代币。建立该池需要注入 A 代币和 KEY。</p>
+  </div>
+  <p class="note">A、B 为教学示例。公开资料记录了短剧平台发布，逐剧发币与 KEY 配池属于社区提供的机制设计，具体上线池以代币和交易对的链上地址为准。</p>
+  <a href="https://www.taginlabs.com/zh/articles/unikey-ai-short-drama-launch-conference-xian-unicorn-park-acquisition">短剧平台发布资料</a>
+</article>
+
+  <aside class="callout"><strong>同样是「AI 用途」，核验对象不同。</strong> ARK 文档强调模块市场和协议激励；UniKey 文档覆盖模型额度与服务消费，短剧案例讨论 KEY 如何参与生态交易。要判断使用情况，可以分别找模块付费记录、额度兑付记录与持续复购数据。</aside>
 </section>
 
 <section id="class" class="section">
@@ -241,6 +440,7 @@
   <p class="lede">3 分钟认合约，7 分钟看走势，7 分钟讨论用途，最后 3 分钟做核验练习。</p>
   <details><summary>练习一 · 为什么 KEY 的「开池＝100」涨幅对起点很敏感？</summary><p>首笔注资只有 100 USDT / 100 KEY，1 USDT 是初始储备比。9 月 23 日公告上线日的零点快照约为 19.99 USDT，两个起点代表不同市场阶段。课堂上可选同一日期比较三池曲线，再查看稳定币储备。</p></details>
   <details><summary>练习二 · 总供应量上升，能否直接推出抛压大小？</summary><p>先找新币的接收方、锁定条件、可转让时间和同期的池内稳定币。供应增长记录的是合约里的量，实际卖出需要看交易。把 ARK 的价格、供应和储备曲线依次切换，试着找一个供给增加而价格下跌的区间。</p></details>
+  <details><summary>短剧案例 · 为什么每部剧可以有自己的池？</summary><p>各剧发行各自的代币，A / KEY 池和 B / KEY 池各自有独立储备、报价和交易。KEY 是共用配对资产。如果路由支持，A 代币可经 KEY 换成 B 代币。</p></details>
   <details><summary>练习三 · 把代币转到死地址，合约总量一定会减少吗？</summary><p>要看源码和供给读数。比如 KEY 的普通转账扣减可转给 <code>0x…dEaD</code>，会改变持仓分布；该路径没有降低 <code>totalSupply()</code>。如果协议执行销毁并减少总量，合约读数才会变化。LP 凭证和项目代币也要分别看。</p></details>
 </section>
 <section id="sources" class="section">
@@ -270,7 +470,6 @@
   const roller = by('point');
   const roots = ['LGNS','ARK','KEY'];
   const DAY = 86400;
-  const color = {LGNS:'#1f7663', ARK:'#9f471b', KEY:'#5651ae'};
   const dashes = {LGNS:[],ARK:[8,3],KEY:[3,3]};
   const format = (x, digits=2) => new Intl.NumberFormat('zh-CN',{maximumFractionDigits:digits}).format(x);
   const compact = x => {
@@ -346,6 +545,9 @@
     const scaleX=x=>chartLeft + (x-xMin)/(xMax-xMin)*(chartRight-chartLeft);
     const scaleY=v=>chartBottom-(transform(v)-yLow)/(yHigh-yLow)*(chartBottom-chartTop);
     const c=context;
+    const css=getComputedStyle(document.documentElement);
+    const theme=name=>css.getPropertyValue(name).trim();
+    const color=Object.fromEntries(roots.map(s=>[s,theme('--'+s.toLowerCase())]));
     c.font='12px system-ui, sans-serif';
     c.lineWidth=1;
     c.textBaseline='middle';
@@ -353,8 +555,8 @@
     const yTicks=onLog() ? Array.from({length:Math.floor((yHigh-yLow)/skip)+1},(_,i)=>10**(yLow+i*skip)) : Array.from({length:Math.round(yHigh/step)+1},(_,i)=>i*step);
     for(const v of yTicks){
       const y=scaleY(v);
-      c.strokeStyle='#d4dcd0'; c.beginPath();c.moveTo(chartLeft,y);c.lineTo(chartRight,y);c.stroke();
-      c.fillStyle='#4e6862';c.textAlign='right';c.fillText(compact(v)+(metric==='dead'?'%':''),chartLeft-8,y);
+      c.strokeStyle=theme('--line'); c.beginPath();c.moveTo(chartLeft,y);c.lineTo(chartRight,y);c.stroke();
+      c.fillStyle=theme('--muted');c.textAlign='right';c.fillText(compact(v)+(metric==='dead'?'%':''),chartLeft-8,y);
     }
     const yTitle={price:'DAI / USDT 每枚',index:'开池报价指数',supply:'代币数量',reserve:'DAI / USDT',tokenReserve:'池内代币数量',lp:'LP 份额',dead:'死地址 LP 占比'}[metric];
     c.textAlign='left';c.fillText(yTitle,chartLeft,9);
@@ -381,7 +583,7 @@
       }
       c.stroke();
     }
-    c.setLineDash([3,4]);c.strokeStyle='#81958a';c.lineWidth=1;
+    c.setLineDash([3,4]);c.strokeStyle=theme('--chart-cursor');c.lineWidth=1;
     c.beginPath();c.moveTo(scaleX(selected),chartTop);c.lineTo(scaleX(selected),chartBottom);c.stroke();
     c.setLineDash([]);
     for(const s of shown){
@@ -483,6 +685,18 @@
 
   buildText();
   buildPools();
+  const routes = {
+    a:['KEY → A / KEY 池 → 短剧 A 代币','用户可用 KEY 在短剧 A 的独立池兑换 A 代币。建立该池需要注入 A 代币和 KEY。'],
+    b:['KEY → B / KEY 池 → 短剧 B 代币','用户可用同一种 KEY 在短剧 B 的独立池兑换 B 代币。B 池的储备和价格独立于 A 池。'],
+    cross:['短剧 A 代币 → A / KEY 池 → KEY → B / KEY 池 → 短剧 B 代币','如果交易路由支持多跳，并且两个池都有可用流动性，KEY 可以充当两种短剧代币之间的中间交易资产。']
+  };
+  const routeButtons=[...document.querySelectorAll('[data-key-route]')];
+  routeButtons.forEach(button=>button.addEventListener('click',()=>{
+    const [path, detail]=routes[button.dataset.keyRoute];
+    by('key-route-path').textContent=path;
+    by('key-route-detail').textContent=detail;
+    routeButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+  }));
   document.querySelectorAll('[data-metric]').forEach(b=>b.addEventListener('click',()=>{
     chooseMetric(b.dataset.metric);
   }));
