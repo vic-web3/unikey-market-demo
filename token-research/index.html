@@ -437,8 +437,8 @@ tbody tr:hover th,tbody tr:hover td {background:#14223a80}
 </section>
 
 <section id="compound" class="section" aria-labelledby="compound-title">
-  <h2 id="compound-title">三币日复利对比</h2>
-  <p class="lede">每个方案分别投入 10,000 美元。默认按日收益率 0.7%、每天用同一种代币全额复投、累计 365 天计算。可分别调整买入价和日收益率。</p>
+  <h2 id="compound-title">三币复利对比</h2>
+  <p class="lede">每个方案分别投入 10,000 美元。默认按日收益率 0.7%、同币全额自动复投 365 天测算。KEY 每 12 小时复投一次，LGNS 与 ARK 默认每天一次，用于同口径比较。</p>
   <div class="panel compound-panel">
     <div class="control">
       <div class="choice compound-controls">
@@ -449,14 +449,15 @@ tbody tr:hover th,tbody tr:hover td {background:#14223a80}
     </div>
     <div class="compound-inputs" id="compound-inputs"></div>
     <p class="note snapshot">买入价默认取课件的 2026-11-29 主池快照，按 DAI 和 USDT 接近 1 美元折算。</p>
+    <p class="callout" id="key-compound-scenarios" aria-live="polite"></p>
     <p id="compound-status" role="status"></p>
     <div class="table-wrap" tabindex="0" aria-label="三种代币日复利结果">
       <table class="compound-results">
-        <thead><tr><th scope="col">代币</th><th scope="col">起始持仓</th><th scope="col">第 1 天新增</th><th scope="col">到期持仓（含本金）</th><th scope="col">净增代币</th><th scope="col">持仓倍数</th></tr></thead>
+        <thead><tr><th scope="col">代币</th><th scope="col">起始持仓</th><th scope="col">每期利率 / 期数</th><th scope="col">第 1 天新增</th><th scope="col">到期持仓（含本金）</th><th scope="col">净增代币</th><th scope="col">持仓倍数</th></tr></thead>
         <tbody id="compound-rows"></tbody>
       </table>
     </div>
-    <p class="note snapshot">到期枚数 = 本金 ÷ 买入价 × (1 + 日收益率)<sup>天数</sup>。0.7% 是用户设定的测算参数，实际奖励、复投条件和价格会变。计算省略交易税、手续费和滑点。</p>
+    <p class="note snapshot">到期枚数 = 本金 ÷ 买入价 × (1 + 每期收益率)<sup>总期数</sup>。选「日率按期均分」时，每期利率 = 输入的日率 ÷ 每日复投次数。0.7% 为测算参数，表格按同币奖励自动复投，省略交易税、手续费和滑点。 <a href="https://www.taginlabs.com/en/articles/keyflow-inference-compute-demand-four-track-custody-en">KeyFlow 12 小时复投机制资料</a></p>
   </div>
 </section>
 
@@ -760,38 +761,63 @@ tbody tr:hover th,tbody tr:hover td {background:#14223a80}
   const symbols=['KEY','LGNS','ARK'];
   const chain=JSON.parse(by('course-data').textContent);
   const startPrices=Object.fromEntries(symbols.map(s=>[s,chain[s].points.at(-1).v[0]]));
-  const numbers=new Intl.NumberFormat('zh-CN',{maximumFractionDigits:2,minimumFractionDigits:2});
-  const render=n=>n!==0&&(Math.abs(n)<0.01||Math.abs(n)>=1e13)?n.toExponential(3):numbers.format(n);
+  const number=new Intl.NumberFormat('zh-CN',{maximumFractionDigits:2,minimumFractionDigits:2});
+  const rateNumber=new Intl.NumberFormat('zh-CN',{maximumFractionDigits:6});
+  const render=n=>n!==0&&(Math.abs(n)<0.01||Math.abs(n)>=1e13)?n.toExponential(3):number.format(n);
   by('compound-inputs').innerHTML=symbols.map(s=>{
     const asset=chain[s], p=asset.points.at(-1);
     const explorer=asset.conf[0]==='polygon'?'https://polygonscan.com/':'https://bscscan.com/';
-    return '<article class="case '+s.toLowerCase()+'"><h3 class="pill"><i aria-hidden="true"></i>'+s+'</h3><div class="choice compound-controls"><label>买入价（美元/枚）<input type="number" min="0" step="any" inputmode="decimal" id="compound-price-'+s+'" aria-label="'+s+' 买入价"></label><label>日收益率（%）<input type="number" min="0" max="100" step="any" inputmode="decimal" id="compound-rate-'+s+'" aria-label="'+s+' 日收益率"></label></div><a class="note" href="'+explorer+'block/'+p.b+'" target="_blank" rel="noopener">默认价区块 #'+p.b+'</a></article>';
+    return '<article class="case '+s.toLowerCase()+'"><h3 class="pill"><i aria-hidden="true"></i>'+s+'</h3><div class="choice compound-controls"><label>买入价（美元/枚）<input type="number" min="0" step="any" inputmode="decimal" id="compound-price-'+s+'" aria-label="'+s+' 买入价"></label><label>收益率（%）<input type="number" min="0" max="100" step="any" inputmode="decimal" id="compound-rate-'+s+'" aria-label="'+s+' 收益率"></label><label>收益率口径<select id="compound-basis-'+s+'" aria-label="'+s+' 收益率口径"><option value="daily">日率按期均分</option><option value="epoch">每期收益率</option></select></label><label>复投间隔<select id="compound-interval-'+s+'" aria-label="'+s+' 复投间隔"><option value="1">每 24 小时</option><option value="2">每 12 小时</option><option value="3">每 8 小时</option><option value="4">每 6 小时</option></select></label></div><a class="note" href="'+explorer+'block/'+p.b+'" target="_blank" rel="noopener">默认价区块 #'+p.b+'</a></article>';
   }).join('');
   function reset() {
     by('compound-principal').value='10000';
     by('compound-days').value='365';
-    for (const s of symbols) {
+    for(const s of symbols){
       by('compound-price-'+s).value=String(startPrices[s]);
       by('compound-rate-'+s).value='0.7';
+      by('compound-basis-'+s).value='daily';
+      by('compound-interval-'+s).value=s==='KEY'?'2':'1';
     }
     update();
   }
+  function project(start, rate, periods) {
+    const growth=Math.expm1(periods*Math.log1p(rate));
+    return {factor:1+growth, added:start*growth, balance:start+start*growth};
+  }
   function update() {
     const amount=by('compound-principal'), days=by('compound-days');
-    let invalid=!amount.validity.valid||!days.validity.valid||!Number.isFinite(amount.valueAsNumber)||!Number.isInteger(days.valueAsNumber);
+    const sharedValid=amount.validity.valid&&days.validity.valid&&Number.isFinite(amount.valueAsNumber)&&Number.isInteger(days.valueAsNumber);
+    let invalid=!sharedValid;
+    let keyExamples='';
     by('compound-rows').innerHTML=symbols.map(s=>{
       const price=by('compound-price-'+s), rate=by('compound-rate-'+s);
-      const inputsValid=amount.validity.valid&&days.validity.valid&&Number.isFinite(amount.valueAsNumber)&&Number.isInteger(days.valueAsNumber)&&price.valueAsNumber>0&&rate.validity.valid&&Number.isFinite(rate.valueAsNumber);
+      const perDay=Number(by('compound-interval-'+s).value);
+      const split=by('compound-basis-'+s).value==='daily';
+      const daysCount=days.valueAsNumber;
       const start=amount.valueAsNumber/price.valueAsNumber;
-      const growth=Math.expm1(days.valueAsNumber*Math.log1p(rate.valueAsNumber/100));
-      const firstReward=days.valueAsNumber===0?0:start*rate.valueAsNumber/100;
-      const end=start+start*growth;
-      const valid=inputsValid&&[start,firstReward,end,growth].every(Number.isFinite);
+      const nominal=rate.valueAsNumber/100;
+      const periodRate=split?nominal/perDay:nominal;
+      const totalPeriods=daysCount*perDay;
+      const outcome=project(start,periodRate,totalPeriods);
+      const first=project(start,periodRate,daysCount===0?0:perDay).added;
+      const inputValid=sharedValid&&price.valueAsNumber>0&&rate.validity.valid&&Number.isFinite(nominal);
+      const valid=inputValid&&[start,first,outcome.balance,outcome.added,outcome.factor].every(Number.isFinite);
       invalid=invalid||!valid;
-      const values=valid?[render(start),render(firstReward),'<strong>'+render(end)+'</strong>',render(start*growth),render(1+growth)+'×']:['—','—','—','—','—'];
+      if(s==='KEY'&&inputValid){
+        const daily=project(start,nominal/perDay,totalPeriods).balance;
+        const epoch=project(start,nominal,totalPeriods).balance;
+        const periodHours=24/perDay;
+        if([daily,epoch].every(Number.isFinite)){
+          keyExamples='<strong>KEY · 每 '+periodHours+' 小时复投，'+rateNumber.format(totalPeriods)+' 期</strong><br>若 '+rateNumber.format(nominal*100)+'% 是日率，按期均分，到期 '+render(daily)+' KEY。若是每期利率，到期 '+render(epoch)+' KEY。';
+        }
+      }
+      const values=valid?[render(start),rateNumber.format(periodRate*100)+'% / '+rateNumber.format(totalPeriods)+' 期',render(first),'<strong>'+render(outcome.balance)+'</strong>',render(outcome.added),render(outcome.factor)+'×']:['—','—','—','—','—','—'];
       return '<tr id="compound-'+s+'"><th scope="row">'+s+'</th>'+values.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
     }).join('');
-    by('compound-status').textContent=invalid?'请检查输入的本金、天数、买入价及日收益率。数值过大超出计算范围时以「—」显示。':'';
+    const scenarios=by('key-compound-scenarios');
+    scenarios.hidden=!keyExamples;
+    scenarios.innerHTML=keyExamples;
+    by('compound-status').textContent=invalid?'请检查本金、天数、买入价及收益率。超出计算范围时以「—」显示。':'';
   }
   parent.addEventListener('input',update);
   by('compound-reset').addEventListener('click',reset);
