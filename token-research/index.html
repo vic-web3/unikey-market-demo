@@ -179,6 +179,7 @@ tbody tr:hover th,tbody tr:hover td {background:#14223a80}
   .mechanism-map li,.mechanism-map li:last-child {background:white;color:var(--ink);border-color:var(--line)}
 }
 
+.compound-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.compound-controls{align-items:start;gap:9px 12px}.compound-controls label{display:grid;gap:3px;color:var(--muted);font-size:.84rem}.compound-controls input{width:100%;max-width:150px;background:#101d32;color:var(--ink);border:1px solid #3b5070;border-radius:8px;padding:6px 9px}.compound-results td{white-space:nowrap;font-variant-numeric:tabular-nums}.compound-panel h3{margin:0}.compound-panel .table-wrap{margin-top:12px}#compound-status:empty{display:none}@media(max-width:790px){.compound-inputs{grid-template-columns:1fr}}@media print{.compound-controls input{background:white;}}
 .six-panel .chart{height:325px}.six-table td{font-variant-numeric:tabular-nums;white-space:nowrap}@media(max-width:480px){.six-panel .chart{height:263px}}
 </style>
 </head>
@@ -202,7 +203,7 @@ tbody tr:hover th,tbody tr:hover td {background:#14223a80}
         <div class="graphic-node">IP / KEY LP</div>
       </div>
     </div>
-    <nav class="links" aria-label="课程导航"><a href="#compare">项目对照</a><a href="#market">互动走势</a><a href="#pools">底池全周期</a><a href="#lgns-six">LGNS 前六个月</a><a href="#applications">应用与发行</a><a href="#key-ecosystem">KEY 短剧生态</a><a href="#class">课堂练习</a><a href="#sources">来源</a></nav>
+    <nav class="links" aria-label="课程导航"><a href="#compare">项目对照</a><a href="#market">互动走势</a><a href="#pools">底池全周期</a><a href="#lgns-six">LGNS 前六个月</a><a href="#applications">应用与发行</a><a href="#key-ecosystem">KEY 短剧生态</a><a href="#compound">复利对比</a><a href="#class">课堂练习</a><a href="#sources">来源</a></nav>
   </div>
 </header>
 <main class="wrap">
@@ -433,6 +434,30 @@ tbody tr:hover th,tbody tr:hover td {background:#14223a80}
 </article>
 
   <aside class="callout"><strong>同样是「AI 用途」，核验对象不同。</strong> ARK 文档强调模块市场和协议激励；UniKey 文档覆盖模型额度与服务消费，短剧案例讨论 KEY 如何参与生态交易。要判断使用情况，可以分别找模块付费记录、额度兑付记录与持续复购数据。</aside>
+</section>
+
+<section id="compound" class="section" aria-labelledby="compound-title">
+  <h2 id="compound-title">三币日复利对比</h2>
+  <p class="lede">每个方案分别投入 10,000 美元。默认按日收益率 0.7%、每天用同一种代币全额复投、累计 365 天计算。可分别调整买入价和日收益率。</p>
+  <div class="panel compound-panel">
+    <div class="control">
+      <div class="choice compound-controls">
+        <label>起始本金（美元）<input id="compound-principal" type="number" min="0" step="any" value="10000" inputmode="decimal"></label>
+        <label>复投天数<input id="compound-days" type="number" min="0" max="3650" step="1" value="365" inputmode="numeric"></label>
+      </div>
+      <button id="compound-reset" type="button">恢复默认值</button>
+    </div>
+    <div class="compound-inputs" id="compound-inputs"></div>
+    <p class="note snapshot">买入价默认取课件的 2026-11-29 主池快照，按 DAI 和 USDT 接近 1 美元折算。</p>
+    <p id="compound-status" role="status"></p>
+    <div class="table-wrap" tabindex="0" aria-label="三种代币日复利结果">
+      <table class="compound-results">
+        <thead><tr><th scope="col">代币</th><th scope="col">起始持仓</th><th scope="col">第 1 天新增</th><th scope="col">到期持仓（含本金）</th><th scope="col">净增代币</th><th scope="col">持仓倍数</th></tr></thead>
+        <tbody id="compound-rows"></tbody>
+      </table>
+    </div>
+    <p class="note snapshot">到期枚数 = 本金 ÷ 买入价 × (1 + 日收益率)<sup>天数</sup>。0.7% 是用户设定的测算参数，实际奖励、复投条件和价格会变。计算省略交易税、手续费和滑点。</p>
+  </div>
 </section>
 
 <section id="class" class="section">
@@ -725,6 +750,52 @@ tbody tr:hover th,tbody tr:hover td {background:#14223a80}
   choosePosition(true);
   redraw();
   new ResizeObserver(chart).observe(canvas.parentElement);
+})();
+
+(() => {
+  'use strict';
+  const by=id=>document.getElementById(id);
+  const parent=by('compound');
+  if(!parent)return;
+  const symbols=['KEY','LGNS','ARK'];
+  const chain=JSON.parse(by('course-data').textContent);
+  const startPrices=Object.fromEntries(symbols.map(s=>[s,chain[s].points.at(-1).v[0]]));
+  const numbers=new Intl.NumberFormat('zh-CN',{maximumFractionDigits:2,minimumFractionDigits:2});
+  const render=n=>n!==0&&(Math.abs(n)<0.01||Math.abs(n)>=1e13)?n.toExponential(3):numbers.format(n);
+  by('compound-inputs').innerHTML=symbols.map(s=>{
+    const asset=chain[s], p=asset.points.at(-1);
+    const explorer=asset.conf[0]==='polygon'?'https://polygonscan.com/':'https://bscscan.com/';
+    return '<article class="case '+s.toLowerCase()+'"><h3 class="pill"><i aria-hidden="true"></i>'+s+'</h3><div class="choice compound-controls"><label>买入价（美元/枚）<input type="number" min="0" step="any" inputmode="decimal" id="compound-price-'+s+'" aria-label="'+s+' 买入价"></label><label>日收益率（%）<input type="number" min="0" max="100" step="any" inputmode="decimal" id="compound-rate-'+s+'" aria-label="'+s+' 日收益率"></label></div><a class="note" href="'+explorer+'block/'+p.b+'" target="_blank" rel="noopener">默认价区块 #'+p.b+'</a></article>';
+  }).join('');
+  function reset() {
+    by('compound-principal').value='10000';
+    by('compound-days').value='365';
+    for (const s of symbols) {
+      by('compound-price-'+s).value=String(startPrices[s]);
+      by('compound-rate-'+s).value='0.7';
+    }
+    update();
+  }
+  function update() {
+    const amount=by('compound-principal'), days=by('compound-days');
+    let invalid=!amount.validity.valid||!days.validity.valid||!Number.isFinite(amount.valueAsNumber)||!Number.isInteger(days.valueAsNumber);
+    by('compound-rows').innerHTML=symbols.map(s=>{
+      const price=by('compound-price-'+s), rate=by('compound-rate-'+s);
+      const inputsValid=amount.validity.valid&&days.validity.valid&&Number.isFinite(amount.valueAsNumber)&&Number.isInteger(days.valueAsNumber)&&price.valueAsNumber>0&&rate.validity.valid&&Number.isFinite(rate.valueAsNumber);
+      const start=amount.valueAsNumber/price.valueAsNumber;
+      const growth=Math.expm1(days.valueAsNumber*Math.log1p(rate.valueAsNumber/100));
+      const firstReward=days.valueAsNumber===0?0:start*rate.valueAsNumber/100;
+      const end=start+start*growth;
+      const valid=inputsValid&&[start,firstReward,end,growth].every(Number.isFinite);
+      invalid=invalid||!valid;
+      const values=valid?[render(start),render(firstReward),'<strong>'+render(end)+'</strong>',render(start*growth),render(1+growth)+'×']:['—','—','—','—','—'];
+      return '<tr id="compound-'+s+'"><th scope="row">'+s+'</th>'+values.map(v=>'<td>'+v+'</td>').join('')+'</tr>';
+    }).join('');
+    by('compound-status').textContent=invalid?'请检查输入的本金、天数、买入价及日收益率。数值过大超出计算范围时以「—」显示。':'';
+  }
+  parent.addEventListener('input',update);
+  by('compound-reset').addEventListener('click',reset);
+  reset();
 })();
 
 </script>
