@@ -3,183 +3,91 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark light">
+<meta name="color-scheme" content="light">
 <meta name="description" content="UniKey 社区链上课件，比较 LGNS、ARK、KEY 的发行、应用、价格与底池全周期。">
 <meta property="og:title" content="LGNS、ARK、KEY｜UniKey 社区链上研究课">
 <meta property="og:description" content="从开池到今天，交互查看三枚代币的价格、总供应量、双边储备与 LP 份额。">
 <meta property="og:type" content="website">
 <title>LGNS、ARK、KEY｜UniKey 社区链上研究课</title>
 <style>
-:root{--paper:#f6f3eb;--card:#fffcf6;--ink:#142c2a;--muted:#4e6862;--line:#d4dcd0;--dark:#112c29;--mint:#bdeed0;--lgns:#1f7663;--ark:#9f471b;--key:#5651ae;--radius:16px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.67 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2.6rem,7vw,6rem);line-height:1.04;letter-spacing:-.065em;margin:12px 0 18px}h2{font-size:clamp(1.65rem,4vw,2.65rem);line-height:1.2;letter-spacing:-.035em;margin:0 0 10px}h3{font-size:1.2rem;line-height:1.4;margin:0 0 10px}p{margin-bottom:12px}a{color:var(--lgns);text-underline-offset:4px}a:hover{color:var(--ink)}button,select,input{font:inherit}button,select{cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--key);outline-offset:3px}button,select{border:1px solid var(--line);border-radius:9px;padding:7px 12px;background:var(--card);color:var(--ink)}button[aria-pressed=true]{background:var(--dark);color:white;border-color:var(--dark)}code{font-family:ui-monospace,monospace;font-size:.83em;overflow-wrap:anywhere}.wrap{width:min(1120px,calc(100% - 42px));margin:auto}.hero{background:var(--dark);color:#fffdf6;padding:36px 0 44px}.hero a{color:var(--mint)}.hero h1 span{color:var(--mint)}.hero p{max-width:650px;color:#d5e6dc;font-size:clamp(1.04rem,2.5vw,1.26rem)}.eyebrow{font-size:.83rem;letter-spacing:.11em;font-weight:650;color:var(--muted)}.hero .eyebrow{color:var(--mint)}.hero-row,.links,.control,.choice,.chart-bottom{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}.hero-row{justify-content:space-between}.hero nav{margin-top:22px;gap:10px 20px}.hero nav a{text-decoration:none}.hero nav a:hover{text-decoration:underline}.date{font-size:.82rem;color:#d5e6dc}.section{padding:41px 0;border-bottom:1px solid var(--line)}.lede,.note,.source{color:var(--muted)}.lede{max-width:850px}.note,.source{font-size:.88rem}.panel,.case,details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}.panel{margin-top:20px}.control{justify-content:space-between;align-items:flex-end;margin-bottom:13px}.control label{display:grid;gap:3px;color:var(--muted);font-size:.84rem}.control label select{font-size:.94rem}.choice{gap:6px}.choice button{font-size:.9rem}.chart{height:355px;position:relative;margin:12px 0 0}.chart canvas{display:block;width:100%;height:100%;touch-action:pan-y}.chart-status{min-width:0;flex:1}.chart-status p{margin:0}.chart-bottom{border-top:1px solid var(--line);margin-top:10px;padding-top:12px;align-items:center}.chart-bottom label{display:grid;gap:2px;min-width:min(245px,100%);font-size:.88rem;color:var(--muted)}.chart-bottom input{width:100%;accent-color:var(--lgns)}.pool-readout{display:block;margin-top:3px}.plot-jump{align-self:flex-start;margin-top:auto;color:var(--lgns);font-size:.9rem}.pool-value{white-space:nowrap}.toggle-symbol{white-space:nowrap}.toggle-symbol i,.pill i{display:inline-block;width:.7em;height:.7em;border-radius:50%;background:var(--series);margin-right:7px}.lgns{--series:var(--lgns)}.ark{--series:var(--ark)}.key{--series:var(--key)}.snapshot{margin-top:10px}.snapshot b{font-variant-numeric:tabular-nums}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}.case{border-top:4px solid var(--series);display:flex;flex-direction:column;gap:5px}.case .links{margin-top:auto;font-size:.89rem}.case p{margin-bottom:10px}.stat{font-weight:680;font-size:1.5rem;line-height:1.18;letter-spacing:-.03em}.pill{font-size:.86rem;font-weight:650;color:var(--series)}.table-wrap{overflow-x:auto;margin-top:18px}table{width:100%;border-collapse:collapse;font-size:.95rem;text-align:left}th,td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{white-space:nowrap}tbody th{color:var(--ink)}thead th{background:#e9eee4}td strong{font-variant-numeric:tabular-nums}.callout{padding:13px 16px;border-left:3px solid var(--lgns);background:#e9f0e4;margin:18px 0 0}details{padding:11px 16px;margin-top:9px}details p{margin:10px 0 0}summary{cursor:pointer;font-weight:650}.timeline{list-style:none;padding:0;margin:4px 0 10px}.timeline li{margin-bottom:6px}.timeline time{font-variant-numeric:tabular-nums;font-weight:600}.source-list{margin:0;padding-left:1.25em}.source-list li{margin:8px 0}.foot{padding:24px 0 38px;color:var(--muted)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}.print{background:transparent;color:#fff;border-color:#759287}.print:hover{background:#285049}.dim{color:var(--muted)}.nowrap{white-space:nowrap}
-@media(max-width:790px){.grid{grid-template-columns:1fr}.case{gap:0}.chart{height:310px}}@media(max-width:480px){.wrap{width:calc(100% - 28px)}.hero{padding:24px 0 30px}.hero-row{align-items:flex-start}.section{padding:29px 0}.panel,.case{padding:14px}.chart{height:284px}.chart-bottom label,.chart-status{flex-basis:100%;min-width:0}.choice button{padding:6px 7px;font-size:.82rem}th,td{padding:9px 7px}#compare table th:first-child{min-width:78px}#compare table td{min-width:140px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{.hero{background:white;color:var(--ink);padding:0 0 16px}.hero h1{font-size:2.7rem}.hero h1 span,.hero .eyebrow,.hero p,.date{color:var(--ink)}.hero nav,.print,.chart-bottom label,.control{display:none}.section{padding:16px 0}.panel,.case,details{break-inside:avoid}.wrap{width:100%}.chart{height:240px}.grid{grid-template-columns:repeat(3,1fr)}body{background:#fff;font-size:11pt}.table-wrap{overflow:visible}a{color:var(--ink)}}
-:root {
-  color-scheme: dark;
-  --paper:#070d19;
-  --card:#0e182a;
-  --ink:#eef5ff;
-  --muted:#aab9d2;
-  --line:#293a55;
-  --dark:#0a1729;
-  --mint:#70f3dd;
-  --lgns:#57ead4;
-  --ark:#ffc174;
-  --key:#baafff;
-  --chart-cursor:#a5b9e1;
-  --radius:14px;
-}
-body {
-  background: radial-gradient(ellipse at 50% 0%,#0e1a31,transparent 48rem),var(--paper);
-}
-a { color:var(--mint); }
-a:hover { color:var(--ink); }
-button,select { background:#101d32; border-color:#3b5070; }
-button:hover { border-color:var(--mint); }
-button[aria-pressed=true] {
-  color:#c5fff3;
-  background:#123a41;
-  border-color:#449b93;
-}
-button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible {
-  outline-color:var(--mint);
-}
-.hero {
-  position:relative;
-  overflow:hidden;
-  isolation:isolate;
-  color:var(--ink);
-  padding:32px 0 0;
-  background:radial-gradient(ellipse at 78% 38%,#1d3062 0%,transparent 42%),linear-gradient(110deg,#0d1529,#070d1a 68%);
-  border-bottom:1px solid #29415d;
-}
-.hero::before {
-  content:"";
-  z-index:-1;
-  position:absolute;
-  inset:0;
-  background-image:linear-gradient(0deg,transparent 95%,#9ec0ff29 96%),linear-gradient(90deg,transparent 95%,#9ec0ff29 96%);
-  background-size:33px 33px;
-  mask-image:linear-gradient(97deg,transparent 18%,#000 84%);
-}
-.hero h1 {
-  font-size:clamp(2.6rem,7vw,5.7rem);
-  letter-spacing:-.055em;
-}
-.hero h1 span { color:#9ffbe7; }
-.eyebrow {color:var(--muted);letter-spacing:.11em}
-.hero p { color:#bbcae4; max-width:530px; }
-.hero-row { margin-bottom:clamp(22px,4vw,52px); }
-.hero-layout {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:24px;align-items:center}
-.hero-standalone {padding-bottom:32px;}
-.hero nav {
-  padding:14px 0 15px;
-  margin:30px 0 0;
-  border-top:1px solid #364861;
-  gap:10px 20px;
-}
-.hero nav a {color:#cbd8ee}
-.hero nav a:hover {color:var(--mint)}
-.date {color:#aebed9}
-.print {border-color:#476382;background:#13243b;color:#eef5ff}
-.print:hover {background:#1c3c56}
-.hero-graphic {
-  position:relative;
-  min-height:228px;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  align-items:center;
-  gap:15px;
-  padding:26px 28px;
-  background:radial-gradient(ellipse,#25526c7a,transparent 70%);
-}
-.hero-graphic::before,.hero-graphic::after {
-  content:"";
-  position:absolute;
-  inset:4% 20%;
-  border:1px dashed #88d4f056;
-  border-radius:50%;
-  transform:rotate(-23deg);
-  pointer-events:none;
-}
-.hero-graphic::after {inset:12% 11%;transform:rotate(25deg);border-color:#b8a8ff44}
-.graphic-core,.graphic-node {
-  display:flex;align-items:center;justify-content:center;
-  position:relative;z-index:1;
-  color:#d9e6ff;background:#0d1b33;
-  font:600 .8rem/1.35 ui-monospace,monospace;
-  text-align:center;min-height:42px;
-}
-.graphic-core {
-  grid-row:span 3;min-height:110px;aspect-ratio:1;margin:auto;width:min(100%,134px);
-  border:1px solid #83f6e988;background:#102e42;
-  border-radius:36% 36% 30% 30%;
-  font-size:clamp(1.5rem,4vw,2.5rem);color:#a6fff0;
-  box-shadow:0 0 32px #4df6df33,inset 0 0 20px #54e8d62b;
-}
-.graphic-node {border:1px solid #5577a1;border-radius:6px}
-.graphic-node::before {content:"";position:absolute;left:-16px;width:15px;height:1px;background:#6ba2bb}
-.panel,.case,details {background:linear-gradient(140deg,#101d33 0%,var(--card) 72%);}
-.case {border-top:1px solid var(--line);border-left:3px solid var(--series);}
-.panel { box-shadow:0 14px 28px #02050d44; }
-.chart { background:linear-gradient(180deg,#0c1526,#0d1829);border-radius:10px; }
-thead th {background:#15233a}
-tbody tr:hover th,tbody tr:hover td {background:#14223a80}
-.callout {background:#112839;border-left-color:var(--mint);}
-.chart-bottom input {accent-color:var(--mint);}
-.plot-jump {color:var(--mint)}
-.control label select:disabled {opacity:.72;}
-.key-network {
-  margin-top:24px;
-  padding:clamp(15px,3vw,28px);
-  border:1px solid #476a8e;
-  border-radius:var(--radius);
-  background:radial-gradient(ellipse at 100% 0%,#272e58 0,transparent 68%),#101c31;
-}
-.key-network h3 {font-size:clamp(1.35rem,3vw,1.9rem)}
-.mechanism-map {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:0;margin:18px 0;list-style:none}
-.mechanism-map li {
-  position:relative;min-width:0;display:grid;place-content:center;min-height:64px;
-  padding:9px 8px;border:1px solid #435a83;border-radius:9px;
-  background:#0c172b;color:#eff7ff;text-align:center;line-height:1.35;font-weight:620;
-}
-.mechanism-map li:last-child {color:#99fae8;border-color:#63b5ae;background:#133540}
-.mechanism-map li:not(:last-child)::after {
-  content:"→";position:absolute;left:100%;width:18px;top:50%;transform:translateY(-50%);color:#9caeda;
-}
-.route-choice {margin-top:14px}
-.route-choice button {font-size:.9rem}
-.key-route {
-  padding:12px 14px; margin:10px 0 14px;
-  background:#0c1627;border:1px solid var(--line);border-radius:9px;
-}
-.key-route strong {color:#99fae8;font-variant-numeric:tabular-nums}
-.key-route p {margin:4px 0 0}
-@media(max-width:760px) {
-  .hero-layout {grid-template-columns:1fr;}
-  .hero-graphic {min-height:150px;max-width:380px;padding:8px 0 8px 15px;}
-  .graphic-core {min-height:92px;max-width:100px;}
-}
-@media(max-width:520px) {
-  .hero {padding-top:24px}
-  .hero-row {margin-bottom:18px}
-  .hero nav {margin-top:18px}
-  .hero nav a {font-size:.9rem}
-  .hero-graphic {display:none}
-  .mechanism-map {grid-template-columns:1fr;gap:12px}
-  .mechanism-map li {min-height:40px;}
-  .mechanism-map li:not(:last-child)::after {content:"↓";top:100%;left:50%;width:auto;transform:translate(-50%,-3px)}
-}
-@media print {
-  body {background:white;}
-  :root {color-scheme:light;--paper:white;--card:white;--ink:#142c2a;--muted:#3d5364;--line:#ccd4df;--mint:#226968;--lgns:#167761;--ark:#964411;--key:#5645a5;--chart-cursor:#526175}
-  .hero,.panel,.case,details,.key-network,.key-route,.chart,.callout,thead th {background:white;box-shadow:none;color:var(--ink)}
-  .hero h1 span,.hero p,.hero a,.date,.hero .eyebrow,.key-route strong {color:var(--ink)}
-  .hero::before,.hero-graphic,.route-choice {display:none}
-  .hero-layout {display:block}
-  .mechanism-map li,.mechanism-map li:last-child {background:white;color:var(--ink);border-color:var(--line)}
-}
+:root{color-scheme:light;--paper:#f7f7f2;--card:#fff;--ink:#171b18;--muted:#515851;--line:#d9dcd4;--accent:#244c3b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+.wrap{width:min(1100px,calc(100% - 48px));margin:0 auto}
+a{color:var(--accent);text-underline-offset:3px;overflow-wrap:anywhere}
+a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3,p{margin-top:0}
+h1,h2{letter-spacing:-.045em;line-height:1.12}
+h1{font-size:clamp(2.5rem,8vw,5.25rem);margin:27px 0 13px}
+h1 span{font-size:.56em;letter-spacing:.025em;color:var(--accent)}
+h2{font-size:clamp(1.6rem,4.5vw,2.65rem);margin-bottom:12px}
+h3{font-size:1.15rem;margin-bottom:9px}
+p{margin-bottom:12px}
+.hero{padding:33px 0 0;border-bottom:1px solid var(--line);background:var(--card)}
+.hero-row,.links,.fee-edit{display:flex;align-items:center;flex-wrap:wrap;gap:9px 18px}
+.hero-row{justify-content:space-between}
+.eyebrow{font-size:.8rem;font-weight:650;letter-spacing:.12em;color:var(--muted)}
+.hero p,.lede{max-width:760px;color:var(--muted)}
+.hero nav{padding:12px 0 14px;margin-top:22px;border-top:1px solid var(--line)}
+.hero nav a{font-size:.9rem;font-weight:580}
+.section{padding:30px 0 34px;border-bottom:1px solid var(--line)}
+.note,.foot{font-size:.89rem;color:var(--muted)}
+.snapshot{margin-top:14px}
+.table-wrap{overflow-x:auto;margin:16px 0 9px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.94rem;background:var(--card)}
+th,td{vertical-align:top;border-bottom:1px solid var(--line);padding:12px}
+thead th{background:#eef0e9;color:#252b27;border-top:1px solid var(--line);white-space:nowrap}
+td{font-variant-numeric:tabular-nums}
+.fee-table td:nth-child(2),.fee-table strong{white-space:nowrap}
+.panel{padding:15px 16px;background:var(--card);border:1px solid var(--line);border-radius:7px}
+.fee-edit input,.fee-edit select{font:inherit;font-size:.95rem;color:var(--ink);background:var(--card);padding:6px 9px;border:1px solid #a3aaa1;border-radius:5px}
+.fee-edit input{width:132px}
+.callout{margin:15px 0 0;padding:10px 14px;border-left:3px solid var(--accent);background:#eff1ea}
+.notes{padding-left:1.25rem}
+.notes li{margin:8px 0}
+details{margin-top:14px}summary{cursor:pointer;font-weight:650}
+details p{margin:8px 0}
+.foot{padding:18px 0 32px}.foot a{margin-right:16px}
+@media(max-width:520px){.wrap{width:calc(100% - 28px)}.hero{padding-top:20px}.section{padding:23px 0}h1{margin:20px 0 11px}.hero nav{gap:5px 12px}.panel{padding:12px}th,td{padding:8px 9px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+:root{--lgns:#216850;--ark:#955222;--key:#51477b;--chart-cursor:#75867f;--mint:var(--accent)}
+h1 span{font-size:.76em}
+.hero-row button{margin-left:auto}
+.hero-standalone{padding-bottom:26px}
+button,select,input{font:inherit;color:var(--ink)}
+button,select{background:var(--card);border:1px solid #a3aaa1;border-radius:5px;padding:5px 9px;font-size:.91rem;cursor:pointer}
+button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:white}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button:disabled,select:disabled{opacity:.65}
+.panel{margin-top:16px}.control,.choice,.chart-bottom{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.control{justify-content:space-between;align-items:flex-end;margin-bottom:10px}
+.control label,.chart-bottom label,.compound-controls label{display:grid;gap:3px;color:var(--muted);font-size:.84rem}
+.choice{gap:6px}.chart{height:340px;margin-top:10px;background:var(--card)}
+.chart canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.chart-bottom{border-top:1px solid var(--line);margin-top:7px;padding-top:10px}
+.chart-bottom label{min-width:min(220px,100%)}.chart-bottom input{width:100%;accent-color:var(--accent)}
+.chart-status{flex:1;min-width:min(220px,100%)}.chart-status p{margin:0}.pool-readout{display:block}
+.toggle-symbol{white-space:nowrap}.toggle-symbol i,.pill i{display:inline-block;width:.64em;height:.64em;border-radius:50%;background:var(--series);margin-right:6px}
+.lgns{--series:var(--lgns)}.ark{--series:var(--ark)}.key{--series:var(--key)}
+.grid,.compound-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.case,.key-network{border:1px solid var(--line);padding:15px 16px;background:var(--card);border-radius:6px;min-width:0}
+.case{display:flex;flex-direction:column;align-items:flex-start}.case .links{margin-top:auto;font-size:.89rem}
+.case p{margin-bottom:8px}.stat{font-size:clamp(1.25rem,3vw,1.57rem);font-weight:700;line-height:1.3}.pill{font-weight:650;color:var(--series);font-size:.88rem}
+.key-network{margin-top:16px}.key-network .eyebrow{margin-bottom:5px}.mechanism-map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:12px 0}
+.mechanism-map li{background:#eff1ea;border:1px solid var(--line);padding:7px;border-radius:5px;text-align:center;position:relative}
+.mechanism-map li:not(:last-child)::after{content:"→";position:absolute;left:100%;width:14px;color:var(--muted)}
+.key-route{margin:9px 0;padding:9px 11px;background:#eff1ea;border-left:3px solid var(--accent)}.key-route p{margin:4px 0 0}
+.timeline,.source-list{padding-left:1.2rem}.timeline li,.source-list li{margin:5px 0}
+.pool-value,.nowrap{white-space:nowrap}.dim{color:var(--muted)}.snapshot{margin-top:10px}
+.compound-controls{align-items:start;gap:9px 12px}
+.compound-controls input{width:100%;max-width:150px;padding:5px 8px;background:var(--card);border:1px solid #a3aaa1;border-radius:5px}
+.compound-results td{font-variant-numeric:tabular-nums;white-space:nowrap}#compound-status:empty{display:none}
+code{font: .84em ui-monospace,monospace;overflow-wrap:anywhere}
+@media(max-width:790px){.grid,.compound-inputs{grid-template-columns:1fr}.chart{height:300px}}
+@media(max-width:520px){.chart{height:275px}.chart-status,.chart-bottom label{flex-basis:100%;min-width:0}.mechanism-map{grid-template-columns:1fr;gap:10px}.mechanism-map li:not(:last-child)::after{content:"↓";left:50%;top:100%;width:auto;transform:translate(-50%,-3px)}}
+@media print{body{background:white}.wrap{width:100%}.hero nav,.print,.route-choice,.control,.chart-bottom label{display:none}.panel,.case,details{break-inside:avoid}.table-wrap{overflow:visible}}
 
-.compound-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.compound-controls{align-items:start;gap:9px 12px}.compound-controls label{display:grid;gap:3px;color:var(--muted);font-size:.84rem}.compound-controls input{width:100%;max-width:150px;background:#101d32;color:var(--ink);border:1px solid #3b5070;border-radius:8px;padding:6px 9px}.compound-results td{white-space:nowrap;font-variant-numeric:tabular-nums}.compound-panel h3{margin:0}.compound-panel .table-wrap{margin-top:12px}#compound-status:empty{display:none}@media(max-width:790px){.compound-inputs{grid-template-columns:1fr}}@media print{.compound-controls input{background:white;}}
 .six-panel .chart{height:325px}.six-table td{font-variant-numeric:tabular-nums;white-space:nowrap}@media(max-width:480px){.six-panel .chart{height:263px}}
 </style>
 </head>
@@ -190,20 +98,10 @@ tbody tr:hover th,tbody tr:hover td {background:#14223a80}
       <div class="eyebrow">UNIKEY 社区 · 链上研究课</div>
       <button class="print" type="button" id="print">打印讲义</button>
     </div>
-    <div class="hero-layout">
-      <div>
-        <h1>从开池到今天<br><span>LGNS · ARK · KEY</span></h1>
-        <p>从链上数据读懂三枚代币，跟踪 KEY 如何连接 AI 服务与短剧 IP 流动性。</p>
-        <div class="date">链上快照 · 2026 年 11 月 29 日 · UTC+4</div>
-      </div>
-      <div class="hero-graphic" aria-hidden="true">
-        <div class="graphic-core">KEY</div>
-        <div class="graphic-node">AI Credits</div>
-        <div class="graphic-node">Agent Skills</div>
-        <div class="graphic-node">IP / KEY LP</div>
-      </div>
-    </div>
-    <nav class="links" aria-label="课程导航"><a href="#compare">项目对照</a><a href="#market">互动走势</a><a href="#pools">底池全周期</a><a href="#lgns-six">LGNS 前六个月</a><a href="#applications">应用与发行</a><a href="#key-ecosystem">KEY 短剧生态</a><a href="#compound">复利对比</a><a href="token-fees-brief.html">手续费简报</a><a href="#class">课堂练习</a><a href="#sources">来源</a></nav>
+    <h1>三币链上研究<br><span>LGNS / ARK / KEY</span></h1>
+    <p>对照发行、主池流动性、项目交易税和 KEY 的生态用途。</p>
+    <div class="note">市场历史快照 · 2026 年 11 月 29 日 · UTC+4</div>
+    <nav class="links" aria-label="课程导航"><a href="#compare">项目对照</a><a href="#market">互动走势</a><a href="#pools">底池全周期</a><a href="#lgns-six">LGNS 前六个月</a><a href="#applications">应用与发行</a><a href="#key-ecosystem">KEY 短剧生态</a><a href="#compound">复利对比</a><a href="token-fees-brief.html">交易税简报</a><a href="#tax-history">历史卖税</a><a href="#class">课堂练习</a><a href="#sources">来源</a></nav>
   </div>
 </header>
 <main class="wrap">
@@ -228,6 +126,20 @@ tbody tr:hover th,tbody tr:hover td {background:#14223a80}
   <p class="note snapshot">总供应量为对应链上 <code>totalSupply()</code>，其中可能包含合约持仓、锁仓和死地址余额。流通量需另定统计口径。本页的买卖税读取自代币合约，适用范围受交易对象、白名单和路由影响，DEX 交易手续费另计。<a href="#methods">查看区块与方法</a></p>
 </section>
 
+<section id="tax-history" class="section" aria-labelledby="tax-history-title">
+<h2 id="tax-history-title">卖出税最高到过多少？</h2>
+<p class="lede">对照截至 2026 年 12 月 1 日的链上记录。历史实测或配置值与合约代码允许的上限分别列出。</p>
+<div class="table-wrap" tabindex="0" aria-label="三币卖出税历史最高值">
+<table><thead><tr><th scope="col">代币 / 市场</th><th scope="col">核实的历史高位</th><th scope="col">最新核对</th><th scope="col">合约代码上限</th><th scope="col">证据</th></tr></thead>
+<tbody>
+<tr><th scope="row">KEY · BNB Chain</th><td><strong>30%</strong><br><span class="note">10 月 21 日</span></td><td>15%</td><td>30%</td><td><a href="https://bscscan.com/tx/0x1f9ad62e59c08928922789309b896103d9dda5a649f334096ee2b974057af3ce">30% 实扣回执</a> · <a href="https://bscscan.com/block/128838301">30% 区块</a> · <a href="https://bscscan.com/block/136859533">15% 区块</a></td></tr>
+<tr><th scope="row">LGNS · Polygon</th><td><strong>5%</strong><br><span class="note">部署至核对日的费率事件</span></td><td>5%</td><td>100%</td><td><a href="https://polygonscan.com/address/0xeb51d9a39ad5eef215dc0bf39a8821ff804a0f01#code">代币源码</a> · <a href="https://polygonscan.com/block/98297750">费率区块</a></td></tr>
+<tr><th scope="row">ARK · BNB Chain</th><td><strong>2.5%</strong><br><span class="note">82 个历史快照的最高值</span></td><td>2.5%</td><td>100%</td><td><a href="https://bscscan.com/tx/0x679923b1726f28940ea4e468848755fb828291b64e069f8b5fdd7133d086c70b">设为 2.5% 的交易</a> · <a href="https://bscscan.com/block/136859533">费率区块</a></td></tr>
+</tbody></table></div>
+<p class="note snapshot">KEY 的公开策略采用 10% 基线、最高 30%，10 月 21 日回执显示卖出 14 KEY、实扣 4.2 KEY。Polygon LGNS 核对了部署至截止区块的调费事件，开盘的 40% 设在买入侧。ARK 的 2.5% 是快照范围内的最高值，快照之间的短期调整仍可能遗漏。</p>
+<aside class="callout"><strong>同名 LGNS 在 Anubis 的实扣更高。</strong> 12 月 1 日的一笔卖出，付款方共转出 579 LGNS，主池收到 302.5330005 LGNS，差额占 <strong>47.74905%</strong>。Anubis 是另一个合约和交易池，比较时请标明所在链。 <a href="https://browser.anubispace.org/tx/0x02c0dedd6becade314cd0600c2a762e1926bf84d107d5cf700d76721e13a0c3d">Anubis 卖出回执</a> · <a href="https://status.origindefi.io/">Origin 官方合约清单</a></aside>
+<p class="links snapshot"><a href="token-fees-brief.html">查看交易税简报</a><a href="https://www.taginlabs.com/en/articles/keyflow-inference-compute-demand-four-track-custody-en">KeyFlow 动态费率说明</a><a href="https://bscscan.com/address/0xcae117ca6bc8a341d2e7207f30e180f0e5618b9d#code">ARK 合约源码</a></p>
+</section>
 <section id="market" class="section">
   <h2>走势实验室</h2>
   <p class="lede">把横轴切换为「开池后天数」，对齐三者的交易周期。再切到供应或稳定币储备，观察与报价曲线同步或背离的区间。</p>

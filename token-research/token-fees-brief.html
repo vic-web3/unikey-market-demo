@@ -69,11 +69,11 @@ details p{margin:8px 0}
 <section class="section" id="sell">
 <h2>同样卖出金额，要扣多少项目税？</h2>
 <div class="panel">
-<div class="fee-edit"><label for="gross">扣税前卖出价值（美元等值）</label><input id="gross" type="number" min="0" step="any" value="1000" inputmode="decimal"></div>
+<div class="fee-edit"><label for="gross">扣税前卖出价值（美元等值）</label><input id="gross" type="number" min="0" step="any" value="1000" inputmode="decimal"><label for="key-sell-scenario">KEY 税率情景</label><select id="key-sell-scenario"><option value=".1">10%</option><option value=".15" selected>15%</option><option value=".2">20%</option><option value=".3">30%</option></select></div>
 <div class="table-wrap" tabindex="0" aria-label="单笔项目卖出税对比">
 <table class="fee-table"><thead><tr><th scope="col">代币</th><th scope="col">项目卖出税率</th><th scope="col">项目税折算（美元等值）</th><th scope="col">扣项目税后进入池子的价值</th></tr></thead><tbody id="sale-rows"></tbody></table></div>
 <p id="sale-status" class="note" role="status"></p>
-<p class="note snapshot">按标准非豁免交易测算。KEY 历史快照中出现过 10% 和 15% 的卖出税，实扣以交易当时的合约费率为准。</p>
+<p class="note snapshot">按标准非豁免交易测算。KEY 公开策略为 10% 基线、最高 30%。链上已核实 30% 实扣，本页试算仍默认采用 12 月 1 日的 15% 快照。<a href="./#tax-history">查看三币历史卖税与回执</a>。</p>
 </div>
 </section>
 <section class="section" id="receipts">
@@ -116,6 +116,7 @@ details p{margin:8px 0}
  const assets=JSON.parse(document.getElementById('fee-data').textContent);
  const input=document.getElementById('gross');
  const rows=document.getElementById('sale-rows');
+ const keyScenario=document.getElementById('key-sell-scenario');
  const status=document.getElementById('sale-status');
  const fmt=new Intl.NumberFormat('zh-CN',{maximumFractionDigits:6});
  function update(){
@@ -123,12 +124,14 @@ details p{margin:8px 0}
   const valid=input.validity.valid&&Number.isFinite(n)&&n>=0;
   status.textContent=valid?'':'请输入大于或等于零的卖出数量。';
   rows.innerHTML=assets.map(a=>{
-   const tax=n*a.sell;
+   const rate=a.symbol==='KEY'?Number(keyScenario.value):a.sell;
+   const tax=n*rate;
    const usd=v=>valid?new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(v):'—';
-   return '<tr><th scope="row">'+a.symbol+'</th><td>'+fmt.format(a.sell*100)+'%</td><td><strong>'+usd(tax)+'</strong></td><td>'+usd(n-tax)+'</td></tr>';
+   return '<tr><th scope="row">'+a.symbol+'</th><td>'+fmt.format(rate*100)+'%</td><td><strong>'+usd(tax)+'</strong></td><td>'+usd(n-tax)+'</td></tr>';
   }).join('');
  }
  input.addEventListener('input',update);
+ keyScenario.addEventListener('change',update);
  update();
 })();
 </script>
