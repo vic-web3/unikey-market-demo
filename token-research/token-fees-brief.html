@@ -1,0 +1,248 @@
+<!doctype html><html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LGNS、ARK、KEY 手续费简报 | UniKey 社区</title>
+<meta property="og:title" content="LGNS、ARK、KEY 手续费简报">
+<meta property="og:description" content="从上线以来的三币主池手续费、卖出税率与链上收税样本">
+<style>
+
+:root{--paper:#f6f3eb;--card:#fffcf6;--ink:#142c2a;--muted:#4e6862;--line:#d4dcd0;--dark:#112c29;--mint:#bdeed0;--lgns:#1f7663;--ark:#9f471b;--key:#5651ae;--radius:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.67 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2.6rem,7vw,6rem);line-height:1.04;letter-spacing:-.065em;margin:12px 0 18px}h2{font-size:clamp(1.65rem,4vw,2.65rem);line-height:1.2;letter-spacing:-.035em;margin:0 0 10px}h3{font-size:1.2rem;line-height:1.4;margin:0 0 10px}p{margin-bottom:12px}a{color:var(--lgns);text-underline-offset:4px}a:hover{color:var(--ink)}button,select,input{font:inherit}button,select{cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--key);outline-offset:3px}button,select{border:1px solid var(--line);border-radius:9px;padding:7px 12px;background:var(--card);color:var(--ink)}button[aria-pressed=true]{background:var(--dark);color:white;border-color:var(--dark)}code{font-family:ui-monospace,monospace;font-size:.83em;overflow-wrap:anywhere}.wrap{width:min(1120px,calc(100% - 42px));margin:auto}.hero{background:var(--dark);color:#fffdf6;padding:36px 0 44px}.hero a{color:var(--mint)}.hero h1 span{color:var(--mint)}.hero p{max-width:650px;color:#d5e6dc;font-size:clamp(1.04rem,2.5vw,1.26rem)}.eyebrow{font-size:.83rem;letter-spacing:.11em;font-weight:650;color:var(--muted)}.hero .eyebrow{color:var(--mint)}.hero-row,.links,.control,.choice,.chart-bottom{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}.hero-row{justify-content:space-between}.hero nav{margin-top:22px;gap:10px 20px}.hero nav a{text-decoration:none}.hero nav a:hover{text-decoration:underline}.date{font-size:.82rem;color:#d5e6dc}.section{padding:41px 0;border-bottom:1px solid var(--line)}.lede,.note,.source{color:var(--muted)}.lede{max-width:850px}.note,.source{font-size:.88rem}.panel,.case,details{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}.panel{margin-top:20px}.control{justify-content:space-between;align-items:flex-end;margin-bottom:13px}.control label{display:grid;gap:3px;color:var(--muted);font-size:.84rem}.control label select{font-size:.94rem}.choice{gap:6px}.choice button{font-size:.9rem}.chart{height:355px;position:relative;margin:12px 0 0}.chart canvas{display:block;width:100%;height:100%;touch-action:pan-y}.chart-status{min-width:0;flex:1}.chart-status p{margin:0}.chart-bottom{border-top:1px solid var(--line);margin-top:10px;padding-top:12px;align-items:center}.chart-bottom label{display:grid;gap:2px;min-width:min(245px,100%);font-size:.88rem;color:var(--muted)}.chart-bottom input{width:100%;accent-color:var(--lgns)}.pool-readout{display:block;margin-top:3px}.plot-jump{align-self:flex-start;margin-top:auto;color:var(--lgns);font-size:.9rem}.pool-value{white-space:nowrap}.toggle-symbol{white-space:nowrap}.toggle-symbol i,.pill i{display:inline-block;width:.7em;height:.7em;border-radius:50%;background:var(--series);margin-right:7px}.lgns{--series:var(--lgns)}.ark{--series:var(--ark)}.key{--series:var(--key)}.snapshot{margin-top:10px}.snapshot b{font-variant-numeric:tabular-nums}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}.case{border-top:4px solid var(--series);display:flex;flex-direction:column;gap:5px}.case .links{margin-top:auto;font-size:.89rem}.case p{margin-bottom:10px}.stat{font-weight:680;font-size:1.5rem;line-height:1.18;letter-spacing:-.03em}.pill{font-size:.86rem;font-weight:650;color:var(--series)}.table-wrap{overflow-x:auto;margin-top:18px}table{width:100%;border-collapse:collapse;font-size:.95rem;text-align:left}th,td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{white-space:nowrap}tbody th{color:var(--ink)}thead th{background:#e9eee4}td strong{font-variant-numeric:tabular-nums}.callout{padding:13px 16px;border-left:3px solid var(--lgns);background:#e9f0e4;margin:18px 0 0}details{padding:11px 16px;margin-top:9px}details p{margin:10px 0 0}summary{cursor:pointer;font-weight:650}.timeline{list-style:none;padding:0;margin:4px 0 10px}.timeline li{margin-bottom:6px}.timeline time{font-variant-numeric:tabular-nums;font-weight:600}.source-list{margin:0;padding-left:1.25em}.source-list li{margin:8px 0}.foot{padding:24px 0 38px;color:var(--muted)}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}.print{background:transparent;color:#fff;border-color:#759287}.print:hover{background:#285049}.dim{color:var(--muted)}.nowrap{white-space:nowrap}
+@media(max-width:790px){.grid{grid-template-columns:1fr}.case{gap:0}.chart{height:310px}}@media(max-width:480px){.wrap{width:calc(100% - 28px)}.hero{padding:24px 0 30px}.hero-row{align-items:flex-start}.section{padding:29px 0}.panel,.case{padding:14px}.chart{height:284px}.chart-bottom label,.chart-status{flex-basis:100%;min-width:0}.choice button{padding:6px 7px;font-size:.82rem}th,td{padding:9px 7px}#compare table th:first-child{min-width:78px}#compare table td{min-width:140px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{.hero{background:white;color:var(--ink);padding:0 0 16px}.hero h1{font-size:2.7rem}.hero h1 span,.hero .eyebrow,.hero p,.date{color:var(--ink)}.hero nav,.print,.chart-bottom label,.control{display:none}.section{padding:16px 0}.panel,.case,details{break-inside:avoid}.wrap{width:100%}.chart{height:240px}.grid{grid-template-columns:repeat(3,1fr)}body{background:#fff;font-size:11pt}.table-wrap{overflow:visible}a{color:var(--ink)}}
+:root {
+  color-scheme: dark;
+  --paper:#070d19;
+  --card:#0e182a;
+  --ink:#eef5ff;
+  --muted:#aab9d2;
+  --line:#293a55;
+  --dark:#0a1729;
+  --mint:#70f3dd;
+  --lgns:#57ead4;
+  --ark:#ffc174;
+  --key:#baafff;
+  --chart-cursor:#a5b9e1;
+  --radius:14px;
+}
+body {
+  background: radial-gradient(ellipse at 50% 0%,#0e1a31,transparent 48rem),var(--paper);
+}
+a { color:var(--mint); }
+a:hover { color:var(--ink); }
+button,select { background:#101d32; border-color:#3b5070; }
+button:hover { border-color:var(--mint); }
+button[aria-pressed=true] {
+  color:#c5fff3;
+  background:#123a41;
+  border-color:#449b93;
+}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible {
+  outline-color:var(--mint);
+}
+.hero {
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  color:var(--ink);
+  padding:32px 0 0;
+  background:radial-gradient(ellipse at 78% 38%,#1d3062 0%,transparent 42%),linear-gradient(110deg,#0d1529,#070d1a 68%);
+  border-bottom:1px solid #29415d;
+}
+.hero::before {
+  content:"";
+  z-index:-1;
+  position:absolute;
+  inset:0;
+  background-image:linear-gradient(0deg,transparent 95%,#9ec0ff29 96%),linear-gradient(90deg,transparent 95%,#9ec0ff29 96%);
+  background-size:33px 33px;
+  mask-image:linear-gradient(97deg,transparent 18%,#000 84%);
+}
+.hero h1 {
+  font-size:clamp(2.6rem,7vw,5.7rem);
+  letter-spacing:-.055em;
+}
+.hero h1 span { color:#9ffbe7; }
+.eyebrow {color:var(--muted);letter-spacing:.11em}
+.hero p { color:#bbcae4; max-width:530px; }
+.hero-row { margin-bottom:clamp(22px,4vw,52px); }
+.hero-layout {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:24px;align-items:center}
+.hero-standalone {padding-bottom:32px;}
+.hero nav {
+  padding:14px 0 15px;
+  margin:30px 0 0;
+  border-top:1px solid #364861;
+  gap:10px 20px;
+}
+.hero nav a {color:#cbd8ee}
+.hero nav a:hover {color:var(--mint)}
+.date {color:#aebed9}
+.print {border-color:#476382;background:#13243b;color:#eef5ff}
+.print:hover {background:#1c3c56}
+.hero-graphic {
+  position:relative;
+  min-height:228px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:15px;
+  padding:26px 28px;
+  background:radial-gradient(ellipse,#25526c7a,transparent 70%);
+}
+.hero-graphic::before,.hero-graphic::after {
+  content:"";
+  position:absolute;
+  inset:4% 20%;
+  border:1px dashed #88d4f056;
+  border-radius:50%;
+  transform:rotate(-23deg);
+  pointer-events:none;
+}
+.hero-graphic::after {inset:12% 11%;transform:rotate(25deg);border-color:#b8a8ff44}
+.graphic-core,.graphic-node {
+  display:flex;align-items:center;justify-content:center;
+  position:relative;z-index:1;
+  color:#d9e6ff;background:#0d1b33;
+  font:600 .8rem/1.35 ui-monospace,monospace;
+  text-align:center;min-height:42px;
+}
+.graphic-core {
+  grid-row:span 3;min-height:110px;aspect-ratio:1;margin:auto;width:min(100%,134px);
+  border:1px solid #83f6e988;background:#102e42;
+  border-radius:36% 36% 30% 30%;
+  font-size:clamp(1.5rem,4vw,2.5rem);color:#a6fff0;
+  box-shadow:0 0 32px #4df6df33,inset 0 0 20px #54e8d62b;
+}
+.graphic-node {border:1px solid #5577a1;border-radius:6px}
+.graphic-node::before {content:"";position:absolute;left:-16px;width:15px;height:1px;background:#6ba2bb}
+.panel,.case,details {background:linear-gradient(140deg,#101d33 0%,var(--card) 72%);}
+.case {border-top:1px solid var(--line);border-left:3px solid var(--series);}
+.panel { box-shadow:0 14px 28px #02050d44; }
+.chart { background:linear-gradient(180deg,#0c1526,#0d1829);border-radius:10px; }
+thead th {background:#15233a}
+tbody tr:hover th,tbody tr:hover td {background:#14223a80}
+.callout {background:#112839;border-left-color:var(--mint);}
+.chart-bottom input {accent-color:var(--mint);}
+.plot-jump {color:var(--mint)}
+.control label select:disabled {opacity:.72;}
+.key-network {
+  margin-top:24px;
+  padding:clamp(15px,3vw,28px);
+  border:1px solid #476a8e;
+  border-radius:var(--radius);
+  background:radial-gradient(ellipse at 100% 0%,#272e58 0,transparent 68%),#101c31;
+}
+.key-network h3 {font-size:clamp(1.35rem,3vw,1.9rem)}
+.mechanism-map {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:0;margin:18px 0;list-style:none}
+.mechanism-map li {
+  position:relative;min-width:0;display:grid;place-content:center;min-height:64px;
+  padding:9px 8px;border:1px solid #435a83;border-radius:9px;
+  background:#0c172b;color:#eff7ff;text-align:center;line-height:1.35;font-weight:620;
+}
+.mechanism-map li:last-child {color:#99fae8;border-color:#63b5ae;background:#133540}
+.mechanism-map li:not(:last-child)::after {
+  content:"→";position:absolute;left:100%;width:18px;top:50%;transform:translateY(-50%);color:#9caeda;
+}
+.route-choice {margin-top:14px}
+.route-choice button {font-size:.9rem}
+.key-route {
+  padding:12px 14px; margin:10px 0 14px;
+  background:#0c1627;border:1px solid var(--line);border-radius:9px;
+}
+.key-route strong {color:#99fae8;font-variant-numeric:tabular-nums}
+.key-route p {margin:4px 0 0}
+@media(max-width:760px) {
+  .hero-layout {grid-template-columns:1fr;}
+  .hero-graphic {min-height:150px;max-width:380px;padding:8px 0 8px 15px;}
+  .graphic-core {min-height:92px;max-width:100px;}
+}
+@media(max-width:520px) {
+  .hero {padding-top:24px}
+  .hero-row {margin-bottom:18px}
+  .hero nav {margin-top:18px}
+  .hero nav a {font-size:.9rem}
+  .hero-graphic {display:none}
+  .mechanism-map {grid-template-columns:1fr;gap:12px}
+  .mechanism-map li {min-height:40px;}
+  .mechanism-map li:not(:last-child)::after {content:"↓";top:100%;left:50%;width:auto;transform:translate(-50%,-3px)}
+}
+@media print {
+  body {background:white;}
+  :root {color-scheme:light;--paper:white;--card:white;--ink:#142c2a;--muted:#3d5364;--line:#ccd4df;--mint:#226968;--lgns:#167761;--ark:#964411;--key:#5645a5;--chart-cursor:#526175}
+  .hero,.panel,.case,details,.key-network,.key-route,.chart,.callout,thead th {background:white;box-shadow:none;color:var(--ink)}
+  .hero h1 span,.hero p,.hero a,.date,.hero .eyebrow,.key-route strong {color:var(--ink)}
+  .hero::before,.hero-graphic,.route-choice {display:none}
+  .hero-layout {display:block}
+  .mechanism-map li,.mechanism-map li:last-child {background:white;color:var(--ink);border-color:var(--line)}
+}
+
+
+.brief-hero{padding-bottom:26px}.brief-hero h1{font-size:clamp(2rem,6vw,4.2rem)}.brief-hero .hero-row{margin-bottom:16px}.brief-hero p{max-width:700px}.fee-table td{font-variant-numeric:tabular-nums}.fee-table td:nth-child(2),.fee-table strong{white-space:nowrap}.fee-edit{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.fee-edit input{background:var(--card);color:var(--ink);padding:7px 10px;border:1px solid var(--line);border-radius:8px;width:130px}.notes{padding-left:1.25rem}.notes li{margin:8px 0}.foot a{margin-right:16px}a{overflow-wrap:anywhere}
+</style></head>
+<body>
+<header class="hero brief-hero"><div class="wrap">
+<div class="hero-row"><div class="eyebrow">UNIKEY 社区 · 链上手续费简报</div><a href="./">三币对比课程</a></div>
+<h1>交易手续费对比<br><span>LGNS · ARK · KEY</span></h1>
+<p>主池上线至 2026 年 12 月 1 日。对比累计 DEX 手续费、当前卖出税率与项目实际收税样本。</p>
+<nav class="links" aria-label="简报导航"><a href="#compare">累计对比</a><a href="#sell">卖出费用</a><a href="#receipts">收税凭证</a></nav>
+</div></header>
+<main class="wrap">
+<section class="section" id="compare">
+<h2>三个主池累计产生多少手续费？</h2>
+<p class="lede">三池自开池以来累计产生约 <strong>6,415.20 万美元</strong> DEX 毛手续费。项目实际累计收取的代币税仍缺全期归集。</p>
+<div class="table-wrap" tabindex="0" aria-label="三币上线以来手续费对比">
+<table class="fee-table"><thead><tr><th scope="col">代币 / 主池</th><th scope="col">开池日</th><th scope="col">累计成交额</th><th scope="col">DEX 累计毛手续费</th><th scope="col">项目累计收税</th><th scope="col">当前卖出税率</th></tr></thead><tbody><tr><th scope="row">LGNS / DAI<br><span class="note">QuickSwap V2</span></th><td>2024-03-06</td><td>$18,797,492,316.74</td><td><strong>$56,392,476.95</strong><br><a href="https://api.quickswap.exchange/v2/analytics/pair-chart/137/0x882df4b0fb50a229c3b4124eb18c759911485bfb?version=v2&amp;durationIndex=5">官方逐日汇总</a></td><td>全期未核实<br><span class="note">见下方实扣样本</span></td><td><strong>5%</strong><br><span class="note">买入 0%</span></td></tr><tr><th scope="row">ARK / USDT<br><span class="note">PancakeSwap V2</span></th><td>2025-08-26</td><td>$3,089,581,129.73</td><td><strong>$7,723,952.82</strong><br><a href="https://explorer.pancakeswap.com/api/cached/pools/v2/bsc/0xcaaf3c41a40103a23eeaa4bba468af3cf5b0e0d8">官方成交额 × 费率</a></td><td>全期未核实<br><span class="note">见下方实扣样本</span></td><td><strong>2.5%</strong><br><span class="note">买入 0%</span></td></tr><tr><th scope="row">KEY / USDT<br><span class="note">PancakeSwap V2</span></th><td>2026-08-30</td><td>$14,221,035.43</td><td><strong>$35,552.59</strong><br><a href="https://explorer.pancakeswap.com/api/cached/pools/v2/bsc/0x7c66c2a40fb77e21c7cabf2492dec0f7675ff025">官方成交额 × 费率</a></td><td>全期未核实<br><span class="note">见下方实扣样本</span></td><td><strong>15%</strong><br><span class="note">买入 2%</span></td></tr></tbody></table>
+</div>
+<p class="note snapshot">范围为表中三个主池。QuickSwap 采用 1,001 个连续日桶的官方 <code>feesUSD</code>；PancakeSwap 以官方累计成交额乘 V2 的 0.25%。12 月 1 日含抓取时的当日部分成交。毛手续费依池及 DEX 规则分配，项目实际归属金额须核对 LP 与分配记录。</p>
+</section>
+<section class="section" id="sell">
+<h2>卖出一次，费用怎么收？</h2>
+<p class="lede">标准非豁免交易先扣代币税，剩余代币进入主池，再计 DEX 费用。</p>
+<div class="panel">
+<div class="fee-edit"><label for="gross">每种币卖出枚数</label><input id="gross" type="number" min="0" step="any" value="1000" inputmode="decimal"></div>
+<div class="table-wrap" tabindex="0" aria-label="单笔卖出费用对比">
+<table class="fee-table"><thead><tr><th scope="col">代币</th><th scope="col">卖出税率</th><th scope="col">项目代币税</th><th scope="col">DEX 池费率</th><th scope="col">DEX 费用折合</th><th scope="col">两项合计折合</th></tr></thead><tbody id="sale-rows"></tbody></table>
+</div>
+<p id="sale-status" class="note" role="status"></p>
+<p class="note snapshot">费用按原始卖出代币单位折算，省略滑点、Gas 和额外路由费。费率来自下方区块快照。KEY 历史快照中出现过 10% 和 15% 的卖出税，实扣以交易时的合约状态为准。</p>
+<div class="links"><a href="https://docs.quickswap.exchange/technical-reference/advanced-topics/fees">QuickSwap V2 费率</a><a href="https://docs.pancakeswap.finance/trade/pancakeswap-exchange/trade">PancakeSwap V2 费率</a></div>
+</div>
+</section>
+<section class="section" id="receipts">
+<h2>项目收税，链上能核对多少？</h2>
+<p class="lede">下表汇总 12 月 1 日指定区块内与主池交换匹配的实际卖出扣税。每行可查成交回执和统计区块。</p>
+<div class="table-wrap" tabindex="0" aria-label="项目实际收税样本">
+<table class="fee-table"><thead><tr><th scope="col">代币</th><th scope="col">样本时间（迪拜）</th><th scope="col">扣费事件</th><th scope="col">样本实扣卖出税</th><th scope="col">去向</th><th scope="col">链上凭证</th></tr></thead><tbody><tr><th scope="row">LGNS</th><td>22:24:46–22:42:14</td><td>36</td><td><strong>157.135965 LGNS</strong></td><td>卖出税接收合约</td><td><a href="https://polygonscan.com/tx/0x2f53e567e05ffc708b3ef040bd6e5fe3038f948552e8e66d00f9e68f09af598c">成交回执</a> · <a href="https://polygonscan.com/block/98296700">费率区块</a> · <a href="https://polygonscan.com/block/98296001">起始区块</a></td></tr><tr><th scope="row">ARK</th><td>22:22:46–22:43:45</td><td>113</td><td><strong>12.401171 ARK</strong></td><td>ARK 合约配置的国库地址</td><td><a href="https://bscscan.com/tx/0xbd621f9e61b46e58202dcbdc8922849122bb8179a2244f203e7b4835710baf58">成交回执</a> · <a href="https://bscscan.com/block/136856200">费率区块</a> · <a href="https://bscscan.com/block/136853401">起始区块</a></td></tr><tr><th scope="row">KEY</th><td>22:22:46–22:43:45</td><td>9</td><td><strong>5.760423 KEY</strong></td><td>生态、回购、分红地址</td><td><a href="https://bscscan.com/tx/0x5c092dff34517a2d99c773825472dcb1daa065a4e6908fcc5d989a03a9b3f6d7">成交回执</a> · <a href="https://bscscan.com/block/136856200">费率区块</a> · <a href="https://bscscan.com/block/136853401">起始区块</a></td></tr></tbody></table></div>
+<div class="callout"><strong>总结</strong>　LGNS 主池累计 DEX 毛手续费最高。当前标准卖出税由高到低依次为 KEY、LGNS、ARK。项目全期累计代币税仍缺完整历史归集，上表金额只涵盖对应区块窗口。</div>
+</section>
+<section class="section">
+<h2>数据口径</h2>
+<ul class="notes">
+<li>累计成交与 DEX 手续费用美元折算。LGNS 是交易池官方日桶汇总；ARK、KEY 是固定池费率推算值。</li>
+<li>LGNS 样本读取 <code>FeeTaken</code>；KEY 汇总 <code>TaxDistributed</code> 中的三项分配；ARK 匹配同交易、同付款方、相邻的国库和主池转账并检查比例。</li>
+<li>样本限定同笔交易有主池 <code>Swap</code>。全期收税需要核对历史税率、白名单、收款地址和加撤池等非交易事件。不同代币的枚数采用各自单位。</li>
+</ul>
+</section>
+</main>
+<footer class="wrap foot"><a href="./">返回三币课程</a>数据快照 · 2026-12-01</footer>
+<script type="application/json" id="fee-data">[{"symbol": "LGNS", "sell": 0.05, "dex": 0.003}, {"symbol": "ARK", "sell": 0.025, "dex": 0.0025}, {"symbol": "KEY", "sell": 0.15, "dex": 0.0025}]</script>
+<script>
+(() => {
+ const assets=JSON.parse(document.getElementById('fee-data').textContent);
+ const input=document.getElementById('gross');
+ const rows=document.getElementById('sale-rows');
+ const status=document.getElementById('sale-status');
+ const fmt=new Intl.NumberFormat('zh-CN',{maximumFractionDigits:6});
+ function update(){
+  const n=input.valueAsNumber;
+  const valid=input.validity.valid&&Number.isFinite(n)&&n>=0;
+  status.textContent=valid?'':'请输入大于或等于零的卖出数量。';
+  rows.innerHTML=assets.map(a=>{
+   const tax=n*a.sell;
+   const dex=(n-tax)*a.dex;
+   const qty=v=>valid?fmt.format(v)+' '+a.symbol:'—';
+   return '<tr><th scope="row">'+a.symbol+'</th><td>'+fmt.format(a.sell*100)+'%</td><td>'+qty(tax)+'</td><td>'+fmt.format(a.dex*100)+'%</td><td>'+qty(dex)+'</td><td><strong>'+qty(tax+dex)+'</strong></td></tr>';
+  }).join('');
+ }
+ input.addEventListener('input',update);
+ update();
+})();
+</script></body></html>
