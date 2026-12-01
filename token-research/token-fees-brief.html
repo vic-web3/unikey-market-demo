@@ -220,6 +220,12 @@ tbody tr:hover th,tbody tr:hover td {background:#14223a80}
 <table class="fee-table"><thead><tr><th scope="col">成交时间（迪拜）</th><th scope="col">成交价 / 枚</th><th scope="col">按当日价折算</th><th scope="col">按成交价折算</th><th scope="col">主池成交输出</th><th scope="col">收税地址实收</th><th scope="col">凭证</th></tr></thead>
 <tbody id="settlement-details"></tbody></table></div>
 <p class="note snapshot">「成交输出」是卖出对应交易腿由主池付出的稳定币，收款人可查看回执。成交价 = 该腿的稳定币输出 ÷ 进入池子的净代币数。</p>
+<h3 class="snapshot">KEY 样本之后的两笔资金流</h3>
+<div class="table-wrap" tabindex="0" aria-label="KEY 后续兑换与平台资金流">
+<table class="fee-table"><thead><tr><th scope="col">时间（迪拜）</th><th scope="col">稳定币金额</th><th scope="col">链上资金流</th><th scope="col">凭证</th></tr></thead><tbody>
+<tr><th scope="row">22:50:21</th><td><strong>7.570943 USDT</strong></td><td>配置中的生态收税钱包卖出代币，主池直接把 USDT 付给 <a href="https://bscscan.com/address/0xc3620249f0af1a37d67ed7cbd1f8d67ae2981bcd">0xc362…1bcd</a>。该地址归属及与上表 9 笔的对应关系待核实。</td><td><a href="https://bscscan.com/tx/0xf87e38981c6c41be4bc90f4f3af37203210330999e18a32aaf6f9d84ef363906">成交回执</a></td></tr>
+<tr><th scope="row">23:02:02</th><td><strong>382.590820 USDT</strong></td><td>用户转入配置中的分红地址后，该地址在同笔交易把这笔 USDT 全额送入主池买入代币。此笔资金流为买入，未计入卖出税实收。</td><td><a href="https://bscscan.com/tx/0x89efbe4ef56f5e60011fa6f52e2787440ded0d43d7c805062b130f9a8764d727">成交回执</a></td></tr>
+</tbody></table></div>
 <details><summary>核对的收税地址与样本区块</summary><p><strong>LGNS</strong>　<a href="https://polygonscan.com/address/0xa304823c775d13fc851379c75e2b6f300e223234">0xa30482…223234</a> · <a href="https://polygonscan.com/block/98296001">98296001</a>–<a href="https://polygonscan.com/block/98296700">98296700</a> · 参考价抓取于 23:00:51（迪拜）</p><p><strong>ARK</strong>　<a href="https://bscscan.com/address/0xd9d1c7dcf7cb6181a61ed0e70f64fe7ddd4b9495">0xd9d1c7…4b9495</a> · <a href="https://bscscan.com/block/136853401">136853401</a>–<a href="https://bscscan.com/block/136856200">136856200</a> · 参考价抓取于 23:00:54（迪拜）</p><p><strong>KEY</strong>　<a href="https://bscscan.com/address/0xf3bf4cc71642d40bf4c1a1a2888dfa77b75637a0">0xf3bf4c…5637a0</a> · <a href="https://bscscan.com/address/0x000000000000000000000000000000000000dead">0x000000…00dead</a> · <a href="https://bscscan.com/address/0xc1a8fff81f6e3860eaf0a05fc918a589d3790299">0xc1a8ff…790299</a> · <a href="https://bscscan.com/block/136853401">136853401</a>–<a href="https://bscscan.com/block/136856200">136856200</a> · 参考价抓取于 23:00:48（迪拜）</p></details>
 </section>
 
